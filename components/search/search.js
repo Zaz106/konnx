@@ -401,7 +401,7 @@
     var panel = getDesktopPanel();
     if (!root) return;
 
-    if (bar && !isCompact()) bar.style.width = "2.75rem";
+    if (bar && !isCompact()) bar.style.width = "3.25rem";
     root.classList.remove("is-open");
     if (header) header.classList.remove("is-searchOpen");
     if (toggle) {

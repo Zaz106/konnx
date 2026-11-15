@@ -2,14 +2,14 @@
 
    Turns a CAD-export GLB into a web-ready, light-weight GLB for the
    product-page 3D viewer (<model-viewer>, see
-   pages/products/styling/product-viewer.js).
+   pages/products/shared/product-viewer.js).
 
    Usage (from this folder):
      npm install
      node optimize-model.mjs <input.glb> <output.glb> [options]
 
    Example:
-     node optimize-model.mjs "C:/Downloads/RS3935-A1.glb" ../../assets/models/EX124BSSRF/ex126bssrf.glb
+     node optimize-model.mjs "C:/Downloads/RS3935-A1.glb" ../../assets/models/ex124bssrf/ex126bssrf.glb
 
    Options:
      --error <n>         Simplification tolerance as a fraction of model size.
@@ -232,4 +232,24 @@ if (!opts["no-center"]) {
 if (outMb > maxMb) {
   console.log("Warning: over " + maxMb + " MB. Try --error 0.001 or --texture-size 256.");
 }
+
+// Budgets from docs/3d-models.md. Over any of them, the model will not hold
+// 60fps on a mid-range phone: simplify it, merge parts, or share materials.
+var primitives = document.getRoot().listMeshes().flatMap(function (mesh) {
+  return mesh.listPrimitives();
+});
+var materialCount = document.getRoot().listMaterials().length;
+var biggestTexture = document.getRoot().listTextures().reduce(function (max, texture) {
+  var textureSizePx = texture.getSize();
+  return Math.max(max, textureSizePx ? Math.max(textureSizePx[0], textureSizePx[1]) : 0);
+}, 0);
+var BUDGET = { triangles: 100000, drawCalls: 10, materials: 10, texture: 512 };
+console.log("Budget  " + Math.round(triangles) + " / " + BUDGET.triangles + " triangles   " +
+  primitives.length + " / " + BUDGET.drawCalls + " draw calls   " +
+  materialCount + " / " + BUDGET.materials + " materials   " +
+  biggestTexture + " / " + BUDGET.texture + " px largest texture");
+if (triangles > BUDGET.triangles) console.log("Warning: over the triangle budget. Raise --error.");
+if (primitives.length > BUDGET.drawCalls) console.log("Warning: over the draw-call budget. Merge meshes that share a material.");
+if (materialCount > BUDGET.materials) console.log("Warning: over the material budget. Share materials.");
+if (biggestTexture > BUDGET.texture) console.log("Warning: texture larger than " + BUDGET.texture + " px. Use --texture-size.");
 console.log("Check it in the viewer, then set camera-orbit / camera-target on the page.");

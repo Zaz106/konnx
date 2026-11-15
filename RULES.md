@@ -16,7 +16,9 @@ pages/                          # One folder per route. Each route is index.html
   contact-us/
   products/low-voltage-connectors/
   products/high-voltage-connectors/
-  products/styling/product-range.css   # Shared product-detail stylesheet
+  products/shared/              # Shared product-detail CSS/JS
+    product-range.css / product-range.js   # Detail-page styling and gallery
+    product-viewer.js           # 3D viewer loader (see docs/3d-models.md)
 components/
   layout/header/                # header.html + header.css + header.js
   layout/footer/
@@ -27,8 +29,40 @@ assets/
   css/global.css                # Reset + skip link + .sr-only only.
   js/includes.js                # Partial loader. Loads sibling .css/.js of each data-include.
   js/scroll-target.js           # Hash scrolling. Auto-loaded after includes.
-  images/
+  js/vendor/                    # model-viewer.min.js (patched), meshopt-decoder.js
+  images/                       # See "Assets" below.
+  video/  downloads/  models/
+docs/
+  3d-models.md                  # Mandatory reading before adding any 3D element.
+  product-template.html         # Authoring scaffold for a product page. Not a route.
+tools/model-prep/               # Offline GLB optimiser (npm). Never loaded by the site.
 ```
+
+### Assets
+
+All asset file and folder names are **lowercase kebab-case with no spaces** (`114bka-plug-1.webp`, not `114BKA plug 1.webp`). Reference them with root-absolute `/assets/...` URLs, never `../../`.
+
+```
+assets/images/brand/            # Logos (konnx-logo.svg, konnx-logo-hero.svg)
+assets/images/clients/          # Client / partner logos
+assets/images/graphics/         # Arcs, coupler outlines, map.svg
+assets/images/heroes/           # Page hero banners (*-hero.webp)
+assets/images/icons/safety/     # Safety icons
+assets/images/photos/           # Photography and posters
+assets/images/products/<high-voltage|low-voltage>/<code>/gallery/       # Gallery images
+assets/images/products/<high-voltage|low-voltage>/<code>/dimensions/    # Dimension drawings (not yet used on pages)
+assets/downloads/               # Site-wide PDFs / zips
+assets/downloads/products/<high-voltage|low-voltage>/<code>/            # Test report PDF
+assets/downloads/products/<high-voltage|low-voltage>/<code>/solids/     # .stp CAD downloads
+assets/video/                   # Video files
+assets/models/<code>/           # Optimised .glb files only
+```
+
+- Product `<code>` folders are the lowercase range code (`114bka`, `ex124bssrf`).
+- Product route folders are `<code>-range` (`118bka-range`, `ex124bssrf-range`).
+- Keep the human-readable file name in the `download="..."` attribute of CAD links; the file on disk stays kebab-case.
+- Do not add files that no page references. Delete unused assets instead of parking them (dimension drawings are the one deliberate exception).
+- 3D models: follow `docs/3d-models.md` (performance budgets are mandatory).
 
 - One concern per file. Page CSS does not style the header. Header CSS does not style page sections.
 - Shared UI lives in `components/`. Page-specific layout lives in the page CSS file.
@@ -106,6 +140,8 @@ Rules that make the conversion cheap:
 - Header logic (transparent top state, hide-on-scroll, mobile nav) lives in `header.js`. Do not duplicate it in `home.js`.
 - Map network animation and continent hover live in `components/layout/map/map.js`. Do not copy that into a page file.
 - Respect `prefers-reduced-motion: reduce` (skip draws, skip smooth scroll).
+- Accordions (FAQ, map locations) are **CSS-driven**: the panel is a one-row grid that transitions `grid-template-rows: 0fr` to `1fr`, and JS only toggles `.is-open` and `aria-expanded`. No measuring, no inline height, no Web Animations, no `max-height` tricks. Copy the recipe from `.faqPanel` in `pages/faqs/faqs.css`; keep `.mapLocationPanel` identical.
+- 3D elements: follow `docs/3d-models.md`. Nothing 3D goes in `<head>`; a poster paints first and `product-viewer.js` lazy-loads the library, decoder and GLB. The budgets, the 60fps cap and the vendor patch checklist in that file are mandatory.
 - Do not attach listeners to `window` for things a component root can observe.
 
 ---
@@ -146,6 +182,8 @@ Rules that make the conversion cheap:
 - Do not use `<!doctype html>` (lowercase), inline styles, or new typefaces.
 - Do not commit `.env`, credentials, or generated `_tmp-*` files.
 - Do not run git commits unless the user asks.
+- Do not add a 3D model without reading `docs/3d-models.md`, and do not put `model-viewer`, a GLB preload or `backdrop-filter` / `filter: blur` anywhere near a live canvas.
+- Do not add spaces, capitals or unreferenced files to `assets/`.
 
 ---
 

@@ -1,0 +1,231 @@
+<!--
+  KonNx product page template — reference only, not a route.
+
+  Every page in pages/products/{high,low}-voltage-connectors/*/index.html is
+  built from this skeleton code-for-code. Copy it, then replace the {{TOKENS}}
+  and repeat the marked rows. Head block: copy from any existing product page.
+  The page body is <body data-header-pinned> so the header never hides on
+  scroll (the sticky media column is measured against it).
+
+  WordPress later: single-product template part.
+    {{PRODUCT_NAME}}    → the_title()
+    {{PRODUCT_CODE}}    → short code used in aria labels (e.g. 114BKA)
+    {{PRODUCT_SPEC}}    → ACF text   "spec_line"      (11,000V | 800A | 4 Bolt)
+    {{PRODUCT_BODY}}    → ACF wysiwyg "intro"
+    Gallery slides      → ACF gallery "product_images"
+    Spec rows           → ACF repeater "specifications" (label, value)
+    Download rows       → ACF file "test_report" + repeater "solid_files" (label, file)
+    Feature rows        → ACF repeater "features" (text)
+
+  [data-product-media] is the sticky left slot. It holds the image gallery
+  (below) or, on products with a GLB, the 3D viewer that replaces
+  .productGallery inside it (live example: ex124bssrf-range).
+
+  3D MODELS: read docs/3d-models.md first. It has the markup to copy, the
+  performance budgets, the lazy-load contract, the CSP additions, the GLB prep
+  command, hotspots and AR rules, and the vendor patch checklist. Copy the
+  viewer block from the ex124bssrf-range page, not from this file.
+
+  RESPONSIVE
+  The block of overrides at the end of product-range.css tunes the two-column
+  layout at 1440 / 1366 / 1280 / 1180 / 1100 / 1060 and scales the section up
+  on 2200 / 2800 / 3400px+ screens. It sits at the end on purpose so it beats
+  the base rules; keep new width tuning there.
+  3D framing: product-viewer.js starts the camera at 82% / 100% / 112% of the
+  model's fit distance by screen size, then pulls it back if the box is too
+  narrow or short for the model to stay inside it at any angle (FIT = 0.88 of
+  the box, worked out from the model's bounding box). It re-fits on resize and
+  rotation, never zooms in, and the reset button returns to the fitted view.
+-->
+<main id="main">
+  <section class="section productSection" aria-label="{{PRODUCT_CODE}} product overview">
+    <div class="container">
+      <div class="productLayout">
+        <div class="productMedia" data-product-media>
+          <div class="productGallery" data-product-carousel>
+            <div class="productMainImage">
+              <!-- Repeat per image. First slide: is-active + fetchpriority="high" -->
+              <img
+                class="productSlide is-active"
+                src="{{IMAGE_SRC}}"
+                alt="{{IMAGE_ALT}}"
+                width="{{IMAGE_WIDTH}}"
+                height="{{IMAGE_HEIGHT}}"
+                decoding="async"
+                fetchpriority="high"
+                data-slide="0"
+              />
+              <div class="productDots" role="tablist" aria-label="Product image views">
+                <!-- Repeat per image -->
+                <button
+                  class="productDot is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-label="View main product image"
+                  data-slide-to="0"
+                ></button>
+              </div>
+            </div>
+            <div class="productThumbs" role="tablist" aria-label="Product image views">
+              <!-- Repeat per image -->
+              <button
+                class="productThumb is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-label="View main product image"
+                data-slide-to="0"
+              >
+                <img
+                  src="{{IMAGE_SRC}}"
+                  alt=""
+                  width="{{IMAGE_WIDTH}}"
+                  height="{{IMAGE_HEIGHT}}"
+                  decoding="async"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="productContent">
+          <div class="productIntro">
+            <h1 class="productTitle">{{PRODUCT_NAME}}</h1>
+            <p class="productSpec">{{PRODUCT_SPEC}}</p>
+            <p class="productBody">{{PRODUCT_BODY}}</p>
+          </div>
+
+          <div class="productTabs" data-product-tabs>
+            <div class="productTabList" role="tablist" aria-label="{{PRODUCT_CODE}} product information">
+              <button
+                class="productTab is-active"
+                id="productTab-specifications"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="productPanel-specifications"
+                data-tab-target="specifications"
+              >
+                Specifications
+              </button>
+              <button
+                class="productTab"
+                id="productTab-downloads"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="productPanel-downloads"
+                data-tab-target="downloads"
+                tabindex="-1"
+              >
+                Downloads
+              </button>
+              <button
+                class="productTab"
+                id="productTab-features"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="productPanel-features"
+                data-tab-target="features"
+                tabindex="-1"
+              >
+                Features &amp; Benefits
+              </button>
+            </div>
+
+            <div
+              class="productPanel is-active"
+              id="productPanel-specifications"
+              role="tabpanel"
+              aria-labelledby="productTab-specifications"
+              data-tab-panel="specifications"
+              tabindex="0"
+            >
+              <table class="specTable">
+                <caption class="sr-only">{{PRODUCT_CODE}} specifications</caption>
+                <tbody>
+                  <!--
+                    Repeat per spec row, always these 13 labels in this order:
+                    Voltage, Amperage, Standard Test To, LOA, Unfilled Weight,
+                    Volume, Housing Material, IP Rating, Ex-Rating,
+                    Cable Outside Diameter Range, Cable Conductor Range,
+                    Contact Configuration, Gland Options
+                    (LV pages with two parts: "Receptacle 5.0KG / Plug 2.6KG")
+                  -->
+                  <tr>
+                    <th class="specLabel" scope="row">{{SPEC_LABEL}}</th>
+                    <td class="specValue">{{SPEC_VALUE}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="productPanel"
+              id="productPanel-downloads"
+              role="tabpanel"
+              aria-labelledby="productTab-downloads"
+              data-tab-panel="downloads"
+              tabindex="0"
+              hidden
+            >
+              <ul class="downloadList">
+                <!-- Test report first. With no file yet, link to Contact Us and label it "Test Report (available on request)". -->
+                <li>
+                  <a class="downloadLink" href="{{TEST_REPORT_URL}}" download="{{TEST_REPORT_FILENAME}}">
+                    <span class="downloadName">Test Report</span>
+                    <span class="downloadIcon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4v12M6 10l6 6 6-6M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+                <!-- Repeat per STEP solid. Omit when the product has none. -->
+                <li>
+                  <a class="downloadLink" href="{{SOLID_URL}}" download="{{SOLID_FILENAME}}">
+                    <span class="downloadName">{{SOLID_LABEL}}</span>
+                    <span class="downloadIcon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4v12M6 10l6 6 6-6M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="productPanel"
+              id="productPanel-features"
+              role="tabpanel"
+              aria-labelledby="productTab-features"
+              data-tab-panel="features"
+              tabindex="0"
+              hidden
+            >
+              <ul class="featureList">
+                <!-- Repeat per feature -->
+                <li>{{FEATURE}}</li>
+              </ul>
+            </div>
+          </div>
+
+          <a class="pillBtn btn-blue productQuote" href="/pages/contact-us/index.html#contactForm">
+            <span class="pillBtnText">Request a Quote</span>
+            <span class="pillBtnArrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="../../../../components/layout/map/map.html"></div>
+</main>

@@ -67,7 +67,7 @@
   justify-content: flex-start;
   min-height: 60vh;
   padding: 4.5rem 8rem;
-  background-image: url("../../assets/images/general/faq hero.webp");
+  background-image: url("/assets/images/heroes/faq-hero.webp");
   background-size: cover;
   background-position: center;
   background-color: #ffffff;
@@ -436,6 +436,7 @@
 
 .faqItem {
   border-top: 1px solid rgba(0, 0, 0, 0.12);
+  contain: layout style;
 }
 
 .faqItem:last-child {
@@ -566,10 +567,27 @@
   outline-offset: 4px;
 }
 
-/* Height is driven only by faqs.js (Web Animations API). No CSS height
-   transition — those fight WAAPI and stutter on iOS Safari. */
+/* CSS-only open/close: the panel is a one-row grid that tweens 0fr -> 1fr.
+   faqs.js only toggles .is-open; it never measures or writes inline styles.
+   visibility flips after the close finishes so collapsed answers leave the
+   tab order. Keep in step with .mapLocationPanel in map.css. */
 .faqPanel {
-  height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.45, 0, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+.faqItem.is-open .faqPanel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.faqPanelInner {
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -664,5 +682,9 @@
 @media (prefers-reduced-motion: reduce) {
   .faqIcon {
     transition: background-color 0.3s ease-in-out;
+  }
+
+  .faqPanel {
+    transition: none;
   }
 }

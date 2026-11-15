@@ -67,7 +67,7 @@
   justify-content: flex-start;
   min-height: 60vh;
   padding: 4.5rem 8rem;
-  background-image: url("../../assets/images/general/contact us hero.webp");
+  background-image: url("/assets/images/heroes/contact-us-hero.webp");
   background-size: cover;
   background-position: center;
   background-color: #ffffff;
@@ -426,7 +426,7 @@
   border-radius: 0;
   overflow: hidden;
   background-color: #1a1a1a;
-  background-image: url("../../assets/images/general/contact us background.png");
+  background-image: url("/assets/images/photos/contact-us-background.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

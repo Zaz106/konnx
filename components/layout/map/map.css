@@ -416,7 +416,7 @@
 }
 
 /* ---- Compact region accordion (≤1024px) ----
-   Panels stay open without JS; map.js adds .is-accordion to collapse them. */
+   Panels start collapsed in CSS; map.js toggles .is-open. */
 
 .mapHint {
   display: none;
@@ -463,8 +463,8 @@
     max-width: 1200px;
     margin: 0 0 2.5rem;
     text-align: left;
-    /* Keep height animation reflows inside this list — without this, every
-       frame reflows the footer and the rest of the page (very costly on iOS). */
+    /* Keep the open/close reflows inside this list instead of the footer
+       and the rest of the page (costly on iOS). */
     contain: layout;
   }
 }
@@ -491,6 +491,7 @@
   border-top: 1px solid rgba(0, 0, 0, 0.12);
   scroll-margin-top: 6rem;
   scroll-margin-bottom: 1rem;
+  contain: layout style;
 }
 
 .mapLocation:last-child {
@@ -590,15 +591,27 @@
   outline-offset: 4px;
 }
 
-/* Height / visibility are driven only by map.js (Web Animations API).
-   No CSS height transition — those fight WAAPI and stutter on iOS Safari. */
+/* CSS-only open/close: one-row grid tweening 0fr -> 1fr. map.js only toggles
+   .is-open. visibility flips after the close finishes so collapsed contacts
+   leave the tab order. Identical recipe to .faqPanel in faqs.css. */
 .mapLocationPanel {
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.45, 0, 0.2, 1),
+    visibility 0s linear 0.35s;
 }
 
-.mapLocations.is-accordion .mapLocationPanel {
-  height: 0;
-  visibility: hidden;
+.mapLocation.is-open .mapLocationPanel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.mapLocationPanelInner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .mapLocationDetails {
@@ -630,6 +643,10 @@
 @media (prefers-reduced-motion: reduce) {
   .mapLocationIcon {
     transition: background-color 0.3s ease-in-out;
+  }
+
+  .mapLocationPanel {
+    transition: none;
   }
 }
 

@@ -2,7 +2,7 @@
 (function () {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   /* Soft-pause hooks filled in once the network loop is ready. Pausing stops
-     new route draws without resetting pins — used while the accordion runs. */
+     new route draws without resetting pins — used while a panel transition runs. */
   var mapPlayback = {
     pause: function () {},
     resume: function () {},
@@ -11,10 +11,10 @@
 
   initMapNetworkMotion();
 
-  /* ---- Compact region accordion (≤1024px) ----
-     Ground-up: Web Animations API owns height. No CSS height transitions.
-     Map SVG work is paused for the duration so iOS is not fighting two
-     layout/paint storms at once. */
+  /* ---- Compact region accordion (<=1024px) ----
+     CSS owns the open/close animation (grid-template-rows on
+     .mapLocationPanel). This only toggles .is-open / aria-expanded, and
+     pauses the network loop while a panel transition is running. */
   function initMapAccordion() {
     var listeners = [];
     var api = {
@@ -33,112 +33,19 @@
     );
     if (!items.length) return api;
 
-    var DURATION = 350;
-    var EASING = "ease";
-    var animating = 0;
-    var ready = false;
-
-    function measureContentHeight(panel) {
-      var prevHeight = panel.style.height;
-      var prevOverflow = panel.style.overflow;
-      panel.style.overflow = "hidden";
-      panel.style.height = "auto";
-      var height = panel.scrollHeight;
-      panel.style.height = prevHeight;
-      panel.style.overflow = prevOverflow;
-      return height;
-    }
-
-    function cancelAnim(panel) {
-      if (!panel._accordionAnim) return;
-      var anim = panel._accordionAnim;
-      panel._accordionAnim = null;
-      anim.onfinish = null;
-      try {
-        anim.cancel();
-      } catch (err) {}
-      onAnimEnd();
-    }
-
-    function snap(panel, open) {
-      panel.style.height = open ? "auto" : "0px";
-      panel.style.overflow = open ? "" : "hidden";
-      panel.style.visibility = open ? "visible" : "hidden";
-    }
-
-    function onAnimStart() {
-      if (animating === 0) mapPlayback.pause();
-      animating += 1;
-    }
-
-    function onAnimEnd() {
-      animating -= 1;
-      if (animating <= 0) {
-        animating = 0;
-        mapPlayback.resume();
-      }
-    }
-
-    function animatePanel(panel, open) {
-      cancelAnim(panel);
-
-      if (!ready || reduceMotion.matches || typeof panel.animate !== "function") {
-        snap(panel, open);
-        return;
-      }
-
-      onAnimStart();
-
-      var from = panel.getBoundingClientRect().height;
-      var to = open ? measureContentHeight(panel) : 0;
-
-      panel.style.visibility = "visible";
-      panel.style.overflow = "hidden";
-      panel.style.height = from + "px";
-
-      if (Math.round(from) === Math.round(to)) {
-        snap(panel, open);
-        onAnimEnd();
-        return;
-      }
-
-      var anim = panel.animate(
-        [{ height: from + "px" }, { height: to + "px" }],
-        { duration: DURATION, easing: EASING, fill: "forwards" }
-      );
-      panel._accordionAnim = anim;
-
-      anim.onfinish = function () {
-        if (panel._accordionAnim !== anim) return;
-        panel._accordionAnim = null;
-        try {
-          if (typeof anim.commitStyles === "function") anim.commitStyles();
-          anim.cancel();
-        } catch (err) {}
-        snap(panel, open);
-        onAnimEnd();
-      };
-    }
-
     function setOpen(regionId) {
       items.forEach(function (item) {
         var isOpen = item.getAttribute("data-map-region") === regionId;
-        var wasOpen = item.classList.contains("is-open");
-        var toggle = item.querySelector(".mapLocationTrigger");
-        var panel = item.querySelector(".mapLocationPanel");
-
         item.classList.toggle("is-open", isOpen);
-        if (toggle) toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        if (!panel) return;
-        if (isOpen === wasOpen && ready) return;
-        animatePanel(panel, isOpen);
+        item
+          .querySelector(".mapLocationTrigger")
+          .setAttribute("aria-expanded", isOpen ? "true" : "false");
       });
 
       api.activeRegion = regionId;
 
-      /* Fire map highlight after the accordion has claimed this frame —
-         running SVG work in the same turn as the height animation is what
-         made taps feel locked up on iOS. */
+      /* Run the map highlight on the next frame, after the panel has started
+         its transition, so the two never share a frame on iOS. */
       window.requestAnimationFrame(function () {
         listeners.forEach(function (fn) {
           fn(regionId);
@@ -146,28 +53,34 @@
       });
     }
 
-    items.forEach(function (item) {
-      var regionId = item.getAttribute("data-map-region");
-      var toggle = item.querySelector(".mapLocationTrigger");
-      var panel = item.querySelector(".mapLocationPanel");
-      if (!toggle || !panel) return;
-
-      panel.style.height = "0px";
-      panel.style.overflow = "hidden";
-      panel.style.visibility = "hidden";
-
-      toggle.addEventListener("click", function () {
-        setOpen(api.activeRegion === regionId ? null : regionId);
-      });
+    list.addEventListener("click", function (event) {
+      var trigger = event.target.closest(".mapLocationTrigger");
+      if (!trigger) return;
+      var regionId = trigger.closest(".mapLocation").getAttribute("data-map-region");
+      setOpen(api.activeRegion === regionId ? null : regionId);
     });
+
+    /* Soft-pause the network loop for the length of any panel transition. */
+    var running = 0;
+    function isPanelEvent(event) {
+      return event.propertyName === "grid-template-rows";
+    }
+    list.addEventListener("transitionrun", function (event) {
+      if (!isPanelEvent(event)) return;
+      if (running === 0) mapPlayback.pause();
+      running += 1;
+    });
+    function transitionDone(event) {
+      if (!isPanelEvent(event) || running === 0) return;
+      running -= 1;
+      if (running === 0) mapPlayback.resume();
+    }
+    list.addEventListener("transitionend", transitionDone);
+    list.addEventListener("transitioncancel", transitionDone);
 
     api.open = function (regionId) {
       if (api.activeRegion !== regionId) setOpen(regionId);
     };
-
-    list.classList.add("is-accordion");
-    setOpen(null);
-    ready = true;
 
     return api;
   }

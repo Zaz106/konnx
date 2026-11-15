@@ -121,7 +121,7 @@
   justify-content: flex-start;
   min-height: 60vh;
   padding: 4.5rem 8rem;
-  background-image: url("../../../assets/images/general/low voltage hero.webp");
+  background-image: url("/assets/images/heroes/low-voltage-hero.webp");
   background-size: cover;
   background-position: center;
   background-color: #ffffff;
@@ -594,7 +594,7 @@
   z-index: 2;
   width: 9.5rem;
   aspect-ratio: 398 / 381;
-  background-image: url("../../../assets/images/Corner Arc.svg");
+  background-image: url("/assets/images/graphics/corner-arc.svg");
   background-repeat: no-repeat;
   background-position: bottom right;
   background-size: contain;

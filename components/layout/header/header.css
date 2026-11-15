@@ -589,6 +589,7 @@
     font-size: 1.75rem;
     font-weight: 600;
     letter-spacing: -0.03em;
+    line-height: normal;
     text-transform: none;
     color: #000000;
     transform: none;
@@ -638,8 +639,9 @@
     padding: 0.75rem 0.5rem;
     font-size: 1.05rem;
     font-weight: 500;
-    text-transform: none;
     letter-spacing: 0;
+    line-height: normal;
+    text-transform: none;
     color: rgba(0, 0, 0, 0.65);
     border-bottom: 0;
   }
@@ -647,6 +649,23 @@
   .navDropdownMenu a:hover {
     background: transparent;
     color: #ff6a14;
+  }
+}
+
+/* Taller mobile search field — bar, toggle, and input (height: 100%) stay in sync */
+@media (max-width: 768px) {
+  .headerSearchBar {
+    height: 3.25rem;
+  }
+
+  .searchToggle {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .searchToggle svg {
+    width: 1.2rem;
+    height: 1.2rem;
   }
 }
 
