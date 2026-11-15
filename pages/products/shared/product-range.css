@@ -59,7 +59,7 @@ body {
 /* The product overview runs wider so the media column can grow. The copy
    column below is capped at its previous width, so it never changes. */
 .productSection .container {
-  max-width: 1800px;
+  max-width: 1700px;
 }
 
 /* ---- Product overview ----
@@ -410,15 +410,18 @@ body {
 
 /* ---- 3D viewer (replaces .productGallery) ----
    A poster image shows first; product-viewer.js loads <model-viewer> and the
-   GLB once the page is idle (or on first touch). Once the model is in, a
-   glass rotate hint pops in over it. On first touch the hint
-   expands and fades, and the zoom / reset buttons slide in at the right. */
+   GLB once the page is idle (or on first touch). A rotate hint sits over the
+   poster and the model from the start. On first touch the hint fades out and
+   the zoom / reset buttons slide in at the right. */
 .productViewer {
   position: relative;
   width: 100%;
   height: 100%;
   max-height: 52rem;
   min-height: 0;
+  /* A very subtle corner. Keep it at 8px or less: the clip is repainted
+     while the model is dragged. */
+  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -472,6 +475,10 @@ body {
    (it is the LCP image). It stays up while model-viewer and the GLB load,
    fades out once the model is on screen, and simply remains if WebGL or the
    model cannot load. Never intercepts the pointer. */
+.productViewerPosterWrap {
+  display: contents;
+}
+
 .productViewerPoster {
   position: absolute;
   inset: 0;
@@ -501,8 +508,9 @@ body {
      forces the GPU to re-blur the 3D frame every time it redraws. */
   background-color: rgba(70, 70, 70, 0.4);
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.15s ease-out;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.3s ease-in-out, opacity 0.25s ease-out,
+    visibility 0s linear 0s;
 }
 
 @media (max-width: 768px) {
@@ -525,24 +533,18 @@ body {
   height: auto;
 }
 
-.productViewer.is-loaded .productViewerRotate {
-  transform: translate(-50%, -50%) scale(1);
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.productViewer.is-loaded .productViewerRotate.is-hover {
+.productViewerRotate.is-hover {
   transform: translate(-50%, -50%) scale(1.1);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* Gone on first touch: a short fade, no travel. Visibility goes once the
+   fade has finished, so the hidden hint is no longer composited over the
+   canvas while it is dragged. */
 .productViewer.is-touched .productViewerRotate,
 .productViewer.is-failed .productViewerRotate {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(4);
-  /* visibility goes once the fade has finished, so the hidden hint is no
-     longer composited over the canvas while it is dragged. */
   visibility: hidden;
-  transition: transform 1s, opacity 0.85s ease-out, visibility 0s linear 1s;
+  transition: opacity 0.25s ease-out, visibility 0s linear 0.25s;
 }
 
 /* Zoom / reset — hidden until the visitor touches the model. */
@@ -556,6 +558,7 @@ body {
   gap: 0.5rem;
   opacity: 0;
   pointer-events: none;
+  touch-action: manipulation;
   transform: translate(100%, -50%) scale(0.8);
   transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
 }
@@ -588,6 +591,12 @@ body {
   background-color: rgba(232, 232, 232, 0.92);
   color: #263978;
   cursor: pointer;
+  /* Fast repeated taps on + / - must not trigger the browser's double-tap
+     page zoom. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
   transition: background-color 0.25s ease-in-out, transform 0.3s ease-in-out;
 }
 
@@ -655,7 +664,7 @@ body {
 
 /* Touch screens have no hover or first-click cue, so the column (and the AR
    button in it) is there as soon as the model has loaded. */
-@media (hover: none) and (pointer: coarse) {
+@media (pointer: coarse) {
   .productViewer.is-loaded .productViewerControls {
     opacity: 1;
     pointer-events: auto;
@@ -950,6 +959,31 @@ body {
   .productBody {
     font-size: 0.975rem;
     padding: 1.15rem 0;
+  }
+}
+
+/* ---- Load-in motion ----
+   The copy column fades in on page load: opacity only, no movement, no JS.
+   The media column (gallery, poster, 3D model) is left out on purpose: the
+   poster is the page's largest paint, so holding it back would only slow the
+   page down. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes productFade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .productTitle,
+  .productSpec,
+  .productBody,
+  .productTabs,
+  .productQuote {
+    animation: productFade 0.9s ease 0.1s backwards;
   }
 }
 

@@ -3,12 +3,12 @@
 
    Nothing 3D is in the page <head>. The page paints a poster image first;
    this file then loads the model-viewer library, the meshopt decoder and the
-   GLB, in parallel, only when the visitor reaches for the viewer (touch,
-   hover, focus) or, on the next idle moment after the first touch / mouse /
-   key on the page, once the viewer is near the screen (never on Save-Data).
-   An untouched page never loads 3D. The GLB `src` is set after the
-   decoder is registered, never in markup. Rendering is on demand (no
-   auto-rotate) and capped at 60fps by the vendor patch.
+   GLB, in parallel, when the visitor reaches for the viewer (touch, hover,
+   focus) or, on its own, once the page has loaded and the browser is idle
+   while the viewer is on or near the screen (never on Save-Data). The GLB
+   `src` is set after the decoder is registered, never in markup. Rendering
+   is on demand (no auto-rotate) at the device's full refresh rate and
+   native pixel ratio (up to 3x).
    Also wires the control column: zoom, reset, hotspot toggle, and the AR
    button (touch devices that support AR only). */
 (function () {
@@ -36,9 +36,12 @@
 
   // The poster is already on screen, so failing only has to leave it there
   // (and drop the hint that promises a 3D model).
-  function fail() {
+  function fail(reason) {
     if (loadTimer) window.clearTimeout(loadTimer);
     root.classList.add("is-failed");
+    if (window.console && console.warn) {
+      console.warn("3D viewer unavailable, showing the poster:", reason && reason.type ? reason.type : reason || "unknown");
+    }
   }
 
   // Undo fail() if the model turns out to render after all.
@@ -59,7 +62,7 @@
   }
 
   if (!hasWebGL() || !window.customElements) {
-    fail();
+    fail("no WebGL");
     return;
   }
 
@@ -192,28 +195,65 @@
     });
   }
 
-  // "View in your space": model-viewer does the AR work (WebXR on Android,
-  // Quick Look on iOS, with the USDZ built in the browser). The button stays
-  // hidden unless the library reports the device can really start a session
-  // AND the primary input is touch, so it never shows on desktop. The session
-  // only starts from this tap (a user gesture), the browser or OS asks for
-  // camera permission itself, and nothing leaves the site: same-origin model,
-  // no Scene Viewer / Google hand-off (it cannot read meshopt GLBs anyway).
+  // "View in your space", phones and tablets only (never desktop). Three ways,
+  // tried in this order, and the button shows when any one is possible:
+  //   1. WebXR (Android Chrome with Google Play Services for AR) and
+  //      Quick Look (iPhone / iPad Safari, USDZ built in the browser), both
+  //      driven by model-viewer. Same-origin, nothing leaves the site.
+  //   2. Android phones where (1) is not available (another browser, a phone
+  //      WebXR does not support): Google's Scene Viewer opens from an
+  //      intent link, using the plain AR model in data-ar-model (Scene Viewer
+  //      cannot read the meshopt web model). If the phone has no AR support,
+  //      Google Play offers to install it.
+  // The session only starts from this tap (a user gesture) and the OS asks
+  // for camera permission itself.
   function setupAr() {
     var button = root.querySelector("[data-viewer-ar]");
     if (!button) return;
 
-    var touchFirst = window.matchMedia("(hover: none) and (pointer: coarse)");
+    var ua = navigator.userAgent || "";
+    var isAndroid = /Android/i.test(ua);
+    var isApple =
+      /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    // Wider than (hover: none) and (pointer: coarse), which some Android
+    // browsers do not report.
+    var mobile =
+      isAndroid ||
+      isApple ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (!mobile) return;
+
+    var arSrc = root.getAttribute("data-ar-model");
+    var sceneViewer = isAndroid && !!arSrc;
     var attempts = 0;
 
     function check() {
-      if (viewer.canActivateAR && touchFirst.matches) {
+      if (viewer.canActivateAR || sceneViewer) {
         button.hidden = false;
         return;
       }
-      // model-viewer works out AR support asynchronously after load.
+      // model-viewer works out AR support asynchronously after load (WebXR
+      // asks the phone), so keep asking for a while.
       attempts += 1;
-      if (attempts < 20) window.setTimeout(check, 250);
+      if (attempts < 40) window.setTimeout(check, 500);
+    }
+
+    // Google Scene Viewer through an Android intent link. Needs the model on
+    // a public https address, so it works on the live site, not on a local
+    // http test server.
+    function openSceneViewer() {
+      var file = new URL(arSrc, window.location.href).href;
+      var play = "https://play.google.com/store/apps/details?id=com.google.ar.core";
+      var query =
+        "file=" + encodeURIComponent(file) +
+        "&mode=ar_preferred&resizable=false&title=" + encodeURIComponent(document.title);
+      window.location.href =
+        "intent://arvr.google.com/scene-viewer/1.0?" + query +
+        "#Intent;scheme=https;package=com.google.ar.core;" +
+        "action=android.intent.action.VIEW;" +
+        "S.browser_fallback_url=" + encodeURIComponent(play) + ";end;";
     }
 
     // In AR the model is placed with its +z end towards the visitor, which
@@ -240,7 +280,11 @@
     });
 
     button.addEventListener("click", function () {
-      if (!viewer.canActivateAR || pageOrientation !== null) return;
+      if (!viewer.canActivateAR) {
+        if (sceneViewer) openSceneViewer();
+        return;
+      }
+      if (pageOrientation !== null) return;
       pageOrientation = viewer.orientation || "0deg 0deg 0deg";
       viewer.orientation = AR_ORIENTATION;
 
@@ -260,7 +304,10 @@
         .catch(restoreOrientation);
     });
 
-    if (touchFirst.matches) viewer.addEventListener("load", check, { once: true });
+    // The model must be on screen first (model-viewer decides AR support once
+    // it has a src); `bind()` runs before the model loads.
+    if (viewer.loaded) check();
+    else viewer.addEventListener("load", check, { once: true });
   }
 
   function bind() {
@@ -396,7 +443,7 @@
       var type = event.detail && event.detail.type;
       if (type === "webglcontextlost") return;
       if (root.classList.contains("is-loaded")) return;
-      fail();
+      fail(event.detail);
     });
 
     viewer.addEventListener("camera-change", onUserCamera);
@@ -448,7 +495,7 @@
         armLoadTimer();
         return;
       }
-      fail();
+      fail("timeout");
     }, LOAD_TIMEOUT_MS);
   }
 
@@ -470,20 +517,15 @@
     started = true;
     stopWatching();
 
-    // Read by the vendor patch (tools/model-prep/patch-model-viewer.mjs):
-    // phones draw at most 1.5x, which is plenty for a 21rem viewer and keeps
-    // the pixel count (and the GPU work per frame) low.
-    self.KONNX_MAX_DPR = window.matchMedia("(hover: none) and (pointer: coarse)").matches
-      ? 1.5
-      : 2;
-
     preload(modelSrc, "fetch", true);
     preload(decoderSrc, "script");
 
     var script = document.createElement("script");
     script.type = "module";
     script.src = libSrc;
-    script.onerror = fail;
+    script.onerror = function () {
+      fail("library did not load");
+    };
     document.head.appendChild(script);
 
     armLoadTimer();
@@ -491,14 +533,14 @@
   }
 
   // Two ways in. Reaching for the viewer itself (touch, hover, focus) starts
-  // it at once. Otherwise the first sign of a real visitor anywhere on the
-  // page (touch, mouse, wheel, key) starts it on the next idle moment, so it
-  // is usually ready before they scroll to it. A page that nobody touches
-  // never pays for 3D. Save-Data visitors only get the first way.
+  // it at once. Otherwise it starts on its own: once the page has finished
+  // loading and the browser is idle, as long as the viewer is on or near the
+  // screen. That keeps the library and model off the page's critical path
+  // (the poster is what paints first) while the model is normally ready by
+  // the time anyone goes to use it. Save-Data visitors only get the first way.
   var INTENT_EVENTS = ["pointerenter", "pointerdown", "touchstart", "focusin"];
-  var PAGE_EVENTS = ["pointerdown", "pointermove", "touchstart", "keydown", "wheel"];
   var near = !("IntersectionObserver" in window);
-  var awake = false;
+  var pageLoaded = document.readyState === "complete";
   var observer = null;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
@@ -506,21 +548,18 @@
     INTENT_EVENTS.forEach(function (name) {
       root.removeEventListener(name, start);
     });
-    PAGE_EVENTS.forEach(function (name) {
-      window.removeEventListener(name, wake);
-    });
+    window.removeEventListener("load", onPageLoad);
     if (observer) observer.disconnect();
   }
 
   function maybeStart() {
-    if (!near || !awake) return;
-    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1000 });
-    else start();
+    if (saveData || !near || !pageLoaded) return;
+    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 2000 });
+    else window.setTimeout(start, 300);
   }
 
-  function wake() {
-    if (awake) return;
-    awake = true;
+  function onPageLoad() {
+    pageLoaded = true;
     maybeStart();
   }
 
@@ -528,11 +567,7 @@
     root.addEventListener(name, start, { passive: true });
   });
 
-  if (!saveData) {
-    PAGE_EVENTS.forEach(function (name) {
-      window.addEventListener(name, wake, { passive: true });
-    });
-  }
+  if (!pageLoaded) window.addEventListener("load", onPageLoad);
 
   if (!near) {
     observer = new IntersectionObserver(

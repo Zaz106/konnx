@@ -51,6 +51,7 @@ assets/images/icons/safety/     # Safety icons
 assets/images/photos/           # Photography and posters
 assets/images/products/<high-voltage|low-voltage>/<code>/gallery/       # Gallery images
 assets/images/products/<high-voltage|low-voltage>/<code>/dimensions/    # Dimension drawings (not yet used on pages)
+assets/images/products/<high-voltage|low-voltage>/<code>/viewer/        # 3D viewer posters (desktop + mobile), see docs/3d-models.md
 assets/downloads/               # Site-wide PDFs / zips
 assets/downloads/products/<high-voltage|low-voltage>/<code>/            # Test report PDF
 assets/downloads/products/<high-voltage|low-voltage>/<code>/solids/     # .stp CAD downloads
@@ -141,7 +142,7 @@ Rules that make the conversion cheap:
 - Map network animation and continent hover live in `components/layout/map/map.js`. Do not copy that into a page file.
 - Respect `prefers-reduced-motion: reduce` (skip draws, skip smooth scroll).
 - Accordions (FAQ, map locations) are **CSS-driven**: the panel is a one-row grid that transitions `grid-template-rows: 0fr` to `1fr`, and JS only toggles `.is-open` and `aria-expanded`. No measuring, no inline height, no Web Animations, no `max-height` tricks. Copy the recipe from `.faqPanel` in `pages/faqs/faqs.css`; keep `.mapLocationPanel` identical.
-- 3D elements: follow `docs/3d-models.md`. Nothing 3D goes in `<head>`; a poster paints first and `product-viewer.js` lazy-loads the library, decoder and GLB. The budgets, the 60fps cap and the vendor patch checklist in that file are mandatory.
+- 3D elements: follow `docs/3d-models.md`. Nothing 3D goes in `<head>`; a poster paints first and `product-viewer.js` lazy-loads the library, decoder and GLB. The budgets, the poster rules and the vendor patch checklist in that file are mandatory. Do not add a frame-rate cap or lower the render quality.
 - Do not attach listeners to `window` for things a component root can observe.
 
 ---

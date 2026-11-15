@@ -125,6 +125,7 @@
                 class="productViewer"
                 data-product-viewer
                 data-model-src="/assets/models/ex124bssrf/ex126bssrf.glb"
+                data-ar-model="/assets/models/ex124bssrf/ex126bssrf-ar.glb"
               >
                 <model-viewer
                   class="productViewerModel"
@@ -178,15 +179,23 @@
                     <span class="productViewerHotspotLabel">Stainless steel body</span>
                   </button>
                 </model-viewer>
-                <img
-                  class="productViewerPoster"
-                  src="/assets/images/products/high-voltage/ex124bssrf/gallery/ex126bssrf-main-image.webp"
-                  alt="EX124BSSRF — main view"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  fetchpriority="high"
-                />
+                <picture class="productViewerPosterWrap">
+                  <source
+                    media="(max-width: 1024px)"
+                    srcset="/assets/images/products/high-voltage/ex124bssrf/viewer/ex126bssrf-poster-mobile.webp"
+                    width="700"
+                    height="672"
+                  />
+                  <img
+                    class="productViewerPoster"
+                    src="/assets/images/products/high-voltage/ex124bssrf/viewer/ex126bssrf-poster-desktop.webp"
+                    alt="EX124BSSRF — main view"
+                    width="1293"
+                    height="1256"
+                    decoding="async"
+                    fetchpriority="high"
+                  />
+                </picture>
                 <div class="productViewerRotate" aria-hidden="true">
                   <svg width="121" height="120" viewBox="0 0 121 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M50.0689 59.5018C50.0689 58.7376 50.7971 57.6599 52.8836 56.7035C54.8654 55.7953 57.6874 55.2018 60.8689 55.2018C64.0505 55.2018 66.8725 55.7953 68.8542 56.7035C70.9408 57.6599 71.6689 58.7376 71.6689 59.5018C71.6689 60.0068 71.3714 60.6482 70.4774 61.3433C69.5925 62.0314 68.2559 62.6568 66.5614 63.106C65.9208 63.2759 65.5392 63.9329 65.709 64.5735C65.8789 65.2141 66.5359 65.5957 67.1765 65.4259C69.0688 64.9242 70.7322 64.1853 71.9506 63.238C73.1599 62.2977 74.0689 61.0325 74.0689 59.5018C74.0689 57.2283 72.1108 55.5561 69.8542 54.5218C67.4928 53.4395 64.3149 52.8018 60.8689 52.8018C57.423 52.8018 54.2451 53.4395 51.8837 54.5218C49.6271 55.5561 47.6689 57.2283 47.6689 59.5018C47.6689 61.7752 49.6271 63.4475 51.8837 64.4817C53.2994 65.1306 55.0087 65.6197 56.8933 65.9074C58.0942 66.0907 58.7845 67.465 58.1107 68.4758L57.8705 68.8361C57.5029 69.3876 57.6519 70.1326 58.2033 70.5002C58.7547 70.8678 59.4998 70.7188 59.8674 70.1674L62.8674 65.6674C63.1361 65.2643 63.1361 64.7392 62.8674 64.3361L59.8674 59.8361C59.4998 59.2847 58.7547 59.1357 58.2033 59.5033C57.6519 59.8709 57.5029 60.616 57.8705 61.1674C58.5815 62.2339 57.7889 63.6486 56.5294 63.4112C55.1365 63.1485 53.8996 62.7656 52.8836 62.3C50.7971 61.3436 50.0689 60.2659 50.0689 59.5018Z" fill="#FFFFFF" />
@@ -406,7 +415,7 @@
 
     <div data-include="../../../../components/layout/footer/footer.html"></div>
 
-    <script src="../../../../assets/js/includes.js?v=4"></script>
+    <script src="../../../../assets/js/includes.js?v=5"></script>
     <script src="/pages/products/shared/product-range.js"></script>
     <script src="/pages/products/shared/product-viewer.js"></script>
   </body>

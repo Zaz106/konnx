@@ -10,6 +10,45 @@
  * >
  */
 (function () {
+  // Reload: start at the top, instantly. The header, footer and map are
+  // injected after the page has started loading, so the document is shorter
+  // than it will be and a browser's own scroll restoration lands on a
+  // position that then drifts as the partials arrive. Back / forward and
+  // fresh visits are left to the browser, and a #hash is left alone.
+  var navEntry =
+    window.performance &&
+    performance.getEntriesByType &&
+    performance.getEntriesByType("navigation")[0];
+  if (navEntry && navEntry.type === "reload" && !window.location.hash) {
+    // The browser restores the old position more than once while the page
+    // grows (and ignores a late "manual"), so hold the top until the page has
+    // settled or the visitor scrolls, whichever comes first.
+    var holdingTop = true;
+    var toTop = function () {
+      if (holdingTop && window.scrollY !== 0) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    };
+    var releaseTop = function () {
+      if (!holdingTop) return;
+      holdingTop = false;
+      window.removeEventListener("scroll", toTop);
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (name) {
+        window.removeEventListener(name, releaseTop);
+      });
+      if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+    };
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    toTop();
+    window.addEventListener("scroll", toTop, { passive: true });
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (name) {
+      window.addEventListener(name, releaseTop, { passive: true });
+    });
+    window.addEventListener("load", function () {
+      window.setTimeout(releaseTop, 600);
+    });
+  }
+
   var loadedCss = {};
   var loadedJs = {};
 
