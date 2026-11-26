@@ -393,145 +393,748 @@
   }
 }
 
-/* ---- 3. Vision / Mission / Values ---- */
-.ethosSection {
-  background: #CECECC;
-  padding: 6rem 2rem;
+/* ---- Eyebrow label (milestone dates, Case Studies) ---- */
+.eyebrow {
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #7b7879;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  margin: 0 0 1.25rem;
 }
 
 @media (max-width: 1600px) {
-  .ethosSection {
-    padding: 5.5rem 2rem;
+  .eyebrow {
+    font-size: 1.0625rem;
   }
 }
 
 @media (max-width: 1024px) {
-  .ethosSection {
-    padding: 4.5rem 2.5rem;
+  .eyebrow {
+    font-size: 1rem;
+    margin: 0 0 1rem;
   }
 }
 
 @media (max-width: 768px) {
-  .ethosSection {
-    padding: 4rem 2rem;
+  .eyebrow {
+    font-size: 0.9375rem;
   }
 }
 
 @media (max-width: 480px) {
-  .ethosSection {
-    padding: 3.5rem 1.25rem;
+  .eyebrow {
+    font-size: 0.875rem;
+    margin: 0 0 0.85rem;
   }
 }
 
-@media (max-width: 420px) {
-  .ethosSection {
-    padding: 3.25rem 1.25rem;
+/* ---- 3. Milestones ----
+   Image + copy rows that alternate sides. A coupler outline sticks to the
+   bottom of each image and the top of the next one; about-us.js draws the
+   cable between them and reveals it with the scroll position.
+   Above 1024 the cable sweeps across the gap between two rows. At 1024 and
+   below the rows stack, the couplers move to a rail on the right, and the
+   cable drops down that rail beside the copy. */
+.milestonesSection {
+  background: #ffffff;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Bottom padding is the gap for the last cable: the closing coupler sits on
+   the section's bottom edge, against the band that follows. */
+.milestones {
+  position: relative;
+  padding-bottom: 10rem;
+}
+
+@media (max-width: 1600px) {
+  .milestones {
+    padding-bottom: 9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .milestones {
+    padding-bottom: 6.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .milestones {
+    padding-bottom: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestones {
+    padding-bottom: 5.5rem;
   }
 }
 
 @media (max-width: 380px) {
-  .ethosSection {
-    padding: 3rem 1.25rem;
+  .milestones {
+    padding-bottom: 5.25rem;
   }
 }
 
-.ethosSection .container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.milestoneList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.ethosGrid {
+.milestone {
   display: grid;
-  width: 100%;
-  max-width: calc(3 * 420px + 2 * 1.5rem);
-  grid-template-columns: repeat(3, minmax(0, 420px));
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-@media (max-width: 1600px) {
-  .ethosGrid {
-    max-width: calc(3 * 420px + 2 * 1.25rem);
-    gap: 1.25rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .ethosGrid {
-    max-width: calc(2 * 420px + 1.25rem);
-    grid-template-columns: repeat(2, minmax(0, 420px));
-    gap: 1.25rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .ethosGrid {
-    max-width: 420px;
-    grid-template-columns: minmax(0, 420px);
-    gap: 1.25rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .ethosGrid {
-    gap: 1rem;
-  }
-}
-
-.ethosCard {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  column-gap: 5rem;
   align-items: center;
-  width: 100%;
-  min-height: 25rem;
-  padding: 3.5rem 2.25rem 4.25rem;
-  background: #ffffff;
-  border-radius: 0.75rem;
-  text-align: center;
 }
 
 @media (max-width: 1600px) {
-  .ethosCard {
-    min-height: 25rem;
-    padding: 3.25rem 2rem 4rem;
+  .milestone {
+    column-gap: 4rem;
   }
 }
 
 @media (max-width: 1024px) {
-  .ethosCard {
-    min-height: 25rem;
-    padding: 3rem 1.85rem 3.5rem;
-    border-radius: 0.65rem;
+  .milestone {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 1.75rem;
   }
 }
 
 @media (max-width: 768px) {
-  .ethosCard {
-    min-height: 0;
-    padding: 2.75rem 1.65rem 3.25rem;
-    border-radius: 0.6rem;
+  .milestone {
+    row-gap: 1.5rem;
   }
 }
 
 @media (max-width: 480px) {
-  .ethosCard {
-    padding: 2.5rem 1.4rem 2.85rem;
+  .milestone {
+    row-gap: 1.25rem;
+  }
+}
+
+.milestone:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+}
+
+@media (max-width: 1024px) {
+  .milestone:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Row gap = room for the outgoing coupler, the cable, and the incoming coupler. */
+.milestone + .milestone {
+  margin-top: 10rem;
+}
+
+@media (max-width: 1600px) {
+  .milestone + .milestone {
+    margin-top: 9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .milestone + .milestone {
+    margin-top: 6.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .milestone + .milestone {
+    margin-top: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestone + .milestone {
+    margin-top: 5.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .milestone + .milestone {
+    margin-top: 5.25rem;
+  }
+}
+
+.milestoneMedia {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.milestone:nth-child(even) .milestoneMedia {
+  order: 2;
+}
+
+@media (max-width: 1024px) {
+  .milestone:nth-child(even) .milestoneMedia {
+    order: 0;
+  }
+}
+
+.milestoneImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 5;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .milestoneImage {
     border-radius: 0.5rem;
   }
 }
 
-.ethosCardIcon {
-  display: block;
-  width: 8.25rem;
+/* Stacked: the copy is indented so the cable has a clear rail on the right. */
+.milestoneCopy {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .milestoneCopy {
+    padding-right: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .milestoneCopy {
+    padding-right: 2.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestoneCopy {
+    padding-right: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .milestoneCopy {
+    padding-right: 2.25rem;
+  }
+}
+
+/* Title + body pair uses the home product card scale (title / supporting text). */
+.milestoneTitle {
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #000000;
+  margin: 0 0 1.25rem;
+}
+
+@media (max-width: 1600px) {
+  .milestoneTitle {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .milestoneTitle {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .milestoneTitle {
+    font-size: 2.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestoneTitle {
+    font-size: 1.875rem;
+    margin: 0 0 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .milestoneTitle {
+    font-size: 1.75rem;
+  }
+}
+
+.milestoneBody {
+  font-family: "Calibri", "Carlito", "Segoe UI", sans-serif;
+  font-size: 1.025rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  color: #4a4a4a;
+  margin: 0;
+}
+
+@media (max-width: 1600px) {
+  .milestoneBody {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .milestoneBody {
+    font-size: 0.975rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestoneBody {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .milestoneBody {
+    font-size: 0.9rem;
+  }
+}
+
+/* Coupler outline (46 x 108, flange at the bottom of the artwork).
+   The flange always sits flush against an image edge. Opacity is driven by
+   about-us.js so each coupler fades in with the cable. */
+.milestoneCoupler {
+  position: absolute;
+  z-index: 2;
+  width: auto;
+  max-width: none;
+  height: 4.5rem;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1600px) {
+  .milestoneCoupler {
+    height: 4.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .milestoneCoupler {
+    height: 3.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .milestoneCoupler {
+    height: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestoneCoupler {
+    height: 3.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .milestoneCoupler {
+    height: 3rem;
+  }
+}
+
+/* Hangs from the bottom edge of its image — flipped so the flange is on top. */
+.milestoneCouplerOut {
+  top: 100%;
+  left: 46%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+@media (max-width: 1024px) {
+  .milestoneCouplerOut {
+    left: auto;
+    right: 1.125rem;
+    transform: translateX(50%) rotate(180deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .milestoneCouplerOut {
+    right: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestoneCouplerOut {
+    right: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .milestoneCouplerOut {
+    right: 0.8rem;
+  }
+}
+
+/* Stands on the top edge of its image (In) or on the section's bottom edge (End). */
+.milestoneCouplerIn,
+.milestoneCouplerEnd {
+  left: 54%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1024px) {
+  .milestoneCouplerIn,
+  .milestoneCouplerEnd {
+    left: auto;
+    right: 1.125rem;
+    transform: translateX(50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .milestoneCouplerIn,
+  .milestoneCouplerEnd {
+    right: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestoneCouplerIn,
+  .milestoneCouplerEnd {
+    right: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .milestoneCouplerIn,
+  .milestoneCouplerEnd {
+    right: 0.8rem;
+  }
+}
+
+.milestoneCouplerIn {
+  bottom: 100%;
+}
+
+.milestoneCouplerEnd {
+  bottom: 0;
+}
+
+/* Cable overlay — paths are written by about-us.js in pixel coordinates. */
+.milestoneCables {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.milestoneCables path {
+  fill: none;
+  stroke: #263978;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .milestoneCables path {
+    stroke-width: 2;
+  }
+}
+
+/* ---- 4. What sets us apart ----
+   Shell copied from the Contact Us form panel (full-bleed photo panel + white
+   card), with the card moved to the right and the copy on the left over a
+   navy fade. Desktop: tall pin track + sticky 100vh panel so scroll paces
+   the process steps. Stacks at 1024: copy, then card (no pin). */
+.section.apartSection {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: #263978;
+}
+
+.apartPinTrack {
+  position: relative;
+  width: 100%;
+  height: 260vh;
+}
+
+@media (max-width: 1024px) {
+  .apartPinTrack {
+    height: auto;
+  }
+}
+
+.apartPanel {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 4rem;
+  align-items: start;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 4rem 5rem;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: #263978;
+  background-image: url("/assets/images/photos/what-sets-us-apart.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 1600px) {
+  .apartPanel {
+    column-gap: 3.5rem;
+    padding: 3.5rem 4rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartPanel {
+    position: relative;
+    top: auto;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 3rem;
+    align-items: start;
+    min-height: 0;
+    height: auto;
+    padding: 3rem 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartPanel {
+    row-gap: 2.5rem;
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartPanel {
+    row-gap: 2.25rem;
+    padding: 2rem 1.25rem;
+  }
+}
+
+/* Hide the sticky header while the process panel is locked. */
+body.is-apartPinned .siteHeader:not(.is-navOpen) {
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition:
+    transform 0.18s ease-out,
+    background-color 0.35s ease-in-out,
+    border-color 0.35s ease-in-out,
+    box-shadow 0.35s ease-in-out;
+}
+
+/* Navy fade under the copy: solid on the left, gone by the middle of the
+   section. Stacked, the copy sits on top, so the fade runs top to bottom. */
+.apartPanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    to right,
+    rgba(38, 57, 120, 0.97) 0%,
+    rgba(38, 57, 120, 0.9) 22%,
+    rgba(38, 57, 120, 0.55) 38%,
+    rgba(38, 57, 120, 0) 52%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .apartPanel::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(38, 57, 120, 0.97) 0%,
+      rgba(38, 57, 120, 0.92) 35%,
+      rgba(38, 57, 120, 0.7) 65%,
+      rgba(38, 57, 120, 0.35) 100%
+    );
+  }
+}
+
+/* Corner arc — same asset, scale, and wipe as the hero banners. Mirrored into
+   the bottom-left corner beside the card; stacked, it returns to the
+   bottom-right corner, and it is dropped once the card spans the full width. */
+.apartArc {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 15rem;
+  max-width: none;
   height: auto;
-  margin: 0 0 1.75rem;
+  transform: scaleX(-1);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1600px) {
+  .apartArc {
+    width: 13.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartArc {
+    left: auto;
+    right: 0;
+    width: 11.5rem;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartArc {
+    display: none;
+  }
+}
+
+/* Top padding lines the heading up with the card's inner edge. */
+.apartCopy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  padding-top: 3.5rem;
+  color: #ffffff;
+}
+
+@media (max-width: 1600px) {
+  .apartCopy {
+    padding-top: 3.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartCopy {
+    padding-top: 0;
+  }
+}
+
+.apartSection .introLead {
+  color: #ffffff;
+}
+
+.apartSection .introBody {
+  max-width: 44rem;
+  color: #ffffff;
+}
+
+.apartPoints {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+}
+
+@media (max-width: 1600px) {
+  .apartPoints {
+    gap: 1.05rem;
+    margin: 2.25rem 0 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartPoints {
+    margin: 2rem 0 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartPoints {
+    gap: 0.95rem;
+    margin: 1.75rem 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartPoints {
+    gap: 0.85rem;
+    margin: 1.5rem 0 0;
+  }
+}
+
+.apartPoint {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .apartPoint {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartPoint {
+    gap: 0.85rem;
+  }
+}
+
+/* Bullet icon — coupler-outline-front.svg, inlined and drawn by about-us.js. */
+.apartPointIcon {
+  display: block;
+  flex-shrink: 0;
+  width: 2.75rem;
   aspect-ratio: 220 / 178;
   user-select: none;
   pointer-events: none;
 }
 
-.ethosCardIcon svg {
+@media (max-width: 1600px) {
+  .apartPointIcon {
+    width: 2.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartPointIcon {
+    width: 2.35rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartPointIcon {
+    width: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartPointIcon {
+    width: 2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .apartPointIcon {
+    width: 1.85rem;
+  }
+}
+
+.apartPointIcon svg {
   display: block;
   width: 100%;
   height: auto;
@@ -539,199 +1142,833 @@
   transition: opacity 0.35s ease;
 }
 
-.ethosCardIcon.is-ready svg {
+.apartPointIcon.is-ready svg {
   opacity: 1;
 }
 
-.ethosCardIcon img {
+.apartPointIcon img {
   display: block;
   width: 100%;
   height: auto;
+  filter: brightness(0) invert(1);
 }
 
-.ethosCardIcon path {
+.apartPointIcon path {
   fill: none;
+  stroke: #ffffff;
 }
 
-@media (max-width: 1600px) {
-  .ethosCardIcon {
-    width: 7.75rem;
-    margin: 0 0 1.6rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .ethosCardIcon {
-    width: 7.25rem;
-    margin: 0 0 1.45rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .ethosCardIcon {
-    width: 6.5rem;
-    margin: 0 0 1.3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .ethosCardIcon {
-    width: 6rem;
-    margin: 0 0 1.15rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .ethosCardIcon {
-    width: 5.5rem;
-  }
-}
-
-.ethosCardTitle {
+/* Slightly larger than .introBody (1.25rem), kept compact for the list. */
+.apartPointText {
+  margin: 0;
   font-family: "Archivo", "Arial Narrow", sans-serif;
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  color: #ff6a14;
-  margin: 0 0 1.35rem;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 @media (max-width: 1600px) {
-  .ethosCardTitle {
-    font-size: 2.25rem;
-    margin: 0 0 1.25rem;
+  .apartPointText {
+    font-size: 1.25rem;
   }
 }
 
 @media (max-width: 1024px) {
-  .ethosCardTitle {
-    font-size: 2rem;
-    margin: 0 0 1.15rem;
+  .apartPointText {
+    font-size: 1.1875rem;
   }
 }
 
 @media (max-width: 768px) {
-  .ethosCardTitle {
-    font-size: 1.75rem;
-    margin: 0 0 1.05rem;
+  .apartPointText {
+    font-size: 1.125rem;
   }
 }
 
 @media (max-width: 480px) {
-  .ethosCardTitle {
-    font-size: 1.5rem;
-    margin: 0 0 0.95rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .ethosCardTitle {
-    font-size: 1.375rem;
-    margin: 0 0 0.85rem;
-  }
-}
-
-/* ---- 4. What sets us apart — same two-column treatment as R&D Safety & Compliance, flipped (copy left, image right) ---- */
-.policySection {
-  background: #263978;
-  padding: 8rem 2rem 9.5rem;
-}
-
-@media (max-width: 1600px) {
-  .policySection {
-    padding: 7rem 2rem 8.5rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .policySection {
-    padding: 6rem 2.5rem 7.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .policySection {
-    padding: 5.5rem 2rem 6.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .policySection {
-    padding: 5rem 1.25rem 6.25rem;
+  .apartPointText {
+    font-size: 1.0625rem;
   }
 }
 
 @media (max-width: 420px) {
-  .policySection {
-    padding: 4.75rem 1.25rem 6rem;
+  .apartPointText {
+    font-size: 1rem;
   }
 }
 
 @media (max-width: 380px) {
-  .policySection {
-    padding: 4.5rem 1.25rem 5.5rem;
+  .apartPointText {
+    font-size: 0.9375rem;
   }
 }
 
-.policyLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 6rem;
-  align-items: center;
-  max-width: 75rem;
-  margin: 0 auto;
+.apartPointText strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* White card — same box as the Contact Us form card, aligned right. */
+.apartCard {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  width: 100%;
+  max-width: 42rem;
+  padding: 3.5rem;
+  background: #ffffff;
+  border-radius: 1.25rem;
 }
 
 @media (max-width: 1600px) {
-  .policyLayout {
-    max-width: 68rem;
-    gap: 6rem;
+  .apartCard {
+    max-width: 40rem;
+    padding: 3.25rem;
   }
 }
 
 @media (max-width: 1024px) {
-  .policyLayout {
-    grid-template-columns: 1fr;
-    max-width: 40rem;
-    gap: 2.5rem;
-    justify-items: center;
+  .apartCard {
+    justify-self: start;
+    max-width: 38rem;
+    padding: 3rem 2.5rem;
   }
 }
 
-.policyCopy {
-  min-width: 0;
-  text-align: center;
+@media (max-width: 768px) {
+  .apartCard {
+    max-width: 100%;
+    padding: 2.25rem 2rem;
+    border-radius: 1rem;
+  }
 }
 
-.policySection .introLead {
-  color: #ffffff;
+@media (max-width: 480px) {
+  .apartCard {
+    padding: 2rem 1.5rem;
+    border-radius: 0.85rem;
+  }
 }
 
-.policySection .introBody {
+/* Logo with the separating rule underneath. */
+.apartCardBrand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid #cececc;
+}
+
+@media (max-width: 1024px) {
+  .apartCardBrand {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartCardBrand {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+}
+
+.apartCardLogo {
+  width: auto;
+  height: 4rem;
+}
+
+@media (max-width: 1600px) {
+  .apartCardLogo {
+    height: 3.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartCardLogo {
+    height: 3.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartCardLogo {
+    height: 3.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartCardLogo {
+    height: 3rem;
+  }
+}
+
+.apartCardTitle {
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #000000;
+  margin: 0 0 0.5rem;
+}
+
+@media (max-width: 1600px) {
+  .apartCardTitle {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartCardTitle {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartCardTitle {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartCardTitle {
+    font-size: 1.625rem;
+  }
+}
+
+.apartCardText {
+  font-family: "Calibri", "Carlito", "Segoe UI", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
+  color: #4a4a4a;
+  margin: 0 0 2rem;
+}
+
+@media (max-width: 1600px) {
+  .apartCardText {
+    font-size: 1.1875rem;
+    margin: 0 0 1.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartCardText {
+    font-size: 1.125rem;
+    margin: 0 0 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartCardText {
+    font-size: 1.0625rem;
+    margin: 0 0 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartCardText {
+    font-size: 1rem;
+    margin: 0 0 1.25rem;
+  }
+}
+
+/* Process steps. about-us.js adds .is-active (step reached) and .is-done
+   (the step after it is reached, so the connector below fills) one step at
+   a time as the list scrolls up the viewport.
+   --processDot / --processGap are local: the dot size and the space between
+   steps are reused by the grid column, the connector, and the label. */
+.processSteps {
+  --processDot: 2.75rem;
+  --processGap: 2rem;
+  list-style: none;
   margin: 0;
+  padding: 0 0 0 1rem;
+}
+
+@media (max-width: 1600px) {
+  .processSteps {
+    --processDot: 2.625rem;
+    --processGap: 1.85rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .processSteps {
+    --processDot: 2.5rem;
+    --processGap: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .processSteps {
+    --processDot: 2.375rem;
+    --processGap: 1.5rem;
+    padding: 0 0 0 0.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .processSteps {
+    --processDot: 2.25rem;
+    --processGap: 1.35rem;
+  }
+}
+
+.processStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--processDot) minmax(0, 1fr);
+  column-gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .processStep {
+    column-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .processStep {
+    column-gap: 1.15rem;
+  }
+}
+
+.processStep + .processStep {
+  margin-top: var(--processGap);
+}
+
+/* Connector from this dot down to the next: grey track, black fill on top. */
+.processStep:not(:last-child)::before,
+.processStep:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: var(--processDot);
+  bottom: calc(var(--processGap) * -1);
+  left: calc(var(--processDot) / 2 - 1px);
+  width: 2px;
+}
+
+.processStep:not(:last-child)::before {
+  background: #cececc;
+}
+
+.processStep:not(:last-child)::after {
+  background: #000000;
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+
+.processStep.is-done::after {
+  transform: scaleY(1);
+}
+
+.processStepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--processDot);
+  height: var(--processDot);
+  border: 2px solid #7b7879;
+  border-radius: 9999px;
+  background: #ffffff;
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #7b7879;
+}
+
+@media (max-width: 480px) {
+  .processStepNumber {
+    font-size: 0.9375rem;
+  }
+}
+
+.processStep.is-active .processStepNumber {
+  border-color: #000000;
+  background: #000000;
   color: #ffffff;
 }
 
-.policyImage {
-  display: block;
+.processStepLabel {
+  display: flex;
+  align-items: center;
+  min-height: var(--processDot);
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 1600px) {
+  .processStepLabel {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .processStepLabel {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .processStepLabel {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .processStepLabel {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .processStepLabel {
+    font-size: 1.0625rem;
+  }
+}
+
+.processStep.is-active .processStepLabel {
+  color: #000000;
+}
+
+.apartCardActions {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+@media (max-width: 1600px) {
+  .apartCardActions {
+    margin-top: 2.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartCardActions {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .apartCardActions {
+    margin-top: 2.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartCardActions {
+    margin-top: 2rem;
+  }
+}
+
+/* Layout only — pill chrome is in cta.css */
+.apartCta {
+  min-width: min(100%, 24rem);
+}
+
+@media (max-width: 1600px) {
+  .apartCta {
+    min-width: min(100%, 22rem);
+  }
+}
+
+@media (max-width: 1024px) {
+  .apartCta {
+    min-width: min(100%, 20rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .apartCta {
+    min-width: min(100%, 18.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .apartCta {
+    min-width: min(100%, 17rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .apartCta {
+    min-width: min(100%, 16rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .apartCta {
+    min-width: min(100%, 15rem);
+  }
+}
+
+/* ---- 5. Case studies ----
+   Four photo cards. Active card grows via flex-grow; others give way. */
+.casesSection {
+  background: #cececc;
+  padding: 6rem 2rem;
+}
+
+@media (max-width: 1600px) {
+  .casesSection {
+    padding: 5.5rem 2rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .casesSection {
+    padding: 4.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .casesSection {
+    padding: 4rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .casesSection {
+    padding: 3.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .casesSection {
+    padding: 3.25rem 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .casesSection {
+    padding: 3rem 1.25rem;
+  }
+}
+
+.casesHeading {
+  max-width: 62rem;
+  margin: 0 0 3.5rem;
+}
+
+@media (max-width: 1600px) {
+  .casesHeading {
+    max-width: 54rem;
+    margin: 0 0 3rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .casesHeading {
+    margin: 0 0 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .casesHeading {
+    margin: 0 0 2.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .casesHeading {
+    margin: 0 0 2rem;
+  }
+}
+
+.caseCards {
+  list-style: none;
+  display: flex;
+  gap: 0.75rem;
+  height: 34rem;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 1600px) {
+  .caseCards {
+    height: 30rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .caseCards {
+    flex-direction: column;
+    height: 42rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .caseCards {
+    gap: 0.625rem;
+    height: 40rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .caseCards {
+    gap: 0.5rem;
+    height: 37rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .caseCards {
+    height: 35rem;
+  }
+}
+
+.caseCard {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #1a1a1a;
+  color: #ffffff;
+  cursor: pointer;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .caseCard {
+    border-radius: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .caseCard {
+    border-radius: 0.75rem;
+  }
+}
+
+.caseCard.is-active {
+  flex-grow: 3.6;
+  cursor: default;
+}
+
+.caseCard:focus-visible {
+  outline: 2px solid #ff6a14;
+  outline-offset: 3px;
+}
+
+/* Bottom scrim keeps the title readable on any photo. */
+.caseCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+/* Resting cards sit slightly dimmed behind the active one. */
+.caseCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.caseCard.is-active::after {
+  opacity: 0;
+}
+
+.caseCardImage {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  max-width: 36rem;
-  height: auto;
-  aspect-ratio: 6 / 5;
+  height: 100%;
   object-fit: cover;
   object-position: center;
-  border-radius: 0.5rem;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
-@media (max-width: 1024px) {
-  .policyImage {
-    max-width: 100%;
+.caseCardContent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 1.75rem;
+}
+
+@media (max-width: 1600px) {
+  .caseCardContent {
+    padding: 1.5rem 1.25rem;
   }
 }
 
-/* ---- 5. Companies We Serve ---- */
+@media (max-width: 1024px) {
+  .caseCardContent {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .caseCardContent {
+    padding: 1.15rem;
+  }
+}
+
+/* Icon above the title in the row layout, beside it once the cards stack. */
+.caseCardHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+@media (max-width: 1024px) {
+  .caseCardHead {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+.caseCardIcon {
+  display: block;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #ffffff;
+}
+
+@media (max-width: 1600px) {
+  .caseCardIcon {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .caseCardIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.caseCardIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* One line, clipped with an ellipsis if a resting card is too narrow for it. */
+.caseCardTitle {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+@media (max-width: 1600px) {
+  .caseCardTitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .caseCardTitle {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .caseCardTitle {
+    font-size: 1.25rem;
+  }
+}
+
+/* Details: one-row grid that opens from 0fr to 1fr (same recipe as .faqPanel). */
+.caseCardPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.caseCard.is-active .caseCardPanel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.caseCardPanelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Fixed measure in the row layout so the lines do not re-wrap while the
+   card is still widening. */
+.caseCardText {
+  width: 32rem;
+  max-width: none;
+  margin: 0;
+  padding-top: 0.75rem;
+  font-family: "Calibri", "Carlito", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 1600px) {
+  .caseCardText {
+    width: 26rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .caseCardText {
+    width: auto;
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .caseCardText {
+    padding-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .caseCardText {
+    font-size: 0.9rem;
+  }
+}
+
+/* ---- 6. Companies We Serve ---- */
 .companiesSection {
   background: #ffffff;
   text-align: center;
@@ -1077,89 +2314,7 @@
   }
 }
 
-/* ---- 6. Terms & Conditions ---- */
-.termsSection {
-  background: #ffffff;
-  text-align: center;
-  padding: 6rem 2rem 8rem;
-}
-
-@media (max-width: 1600px) {
-  .termsSection {
-    padding: 5.5rem 2rem 7rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .termsSection {
-    padding: 5rem 2.5rem 6rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .termsSection {
-    padding: 4.5rem 2rem 5.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .termsSection {
-    padding: 4rem 1.25rem 5rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .termsSection {
-    padding: 3.75rem 1.25rem 4.75rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .termsSection {
-    padding: 3.5rem 1.25rem 4.5rem;
-  }
-}
-
-.termsContent {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.termsCta {
-  margin-top: 2.5rem;
-}
-
-@media (max-width: 1600px) {
-  .termsCta {
-    margin-top: 2.25rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .termsCta {
-    margin-top: 2rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .termsCta {
-    margin-top: 1.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .termsCta {
-    margin-top: 1.5rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .termsCta {
-    margin-top: 1.25rem;
-  }
-}
-
-/* ---- Motion (hero only) ---- */
+/* ---- Motion ---- */
 @media (prefers-reduced-motion: no-preference) {
   /* Arc SVG wipe: reveals right → left in local coords.
      Top-left is rotated 180°, so the same wipe reads as the
@@ -1193,5 +2348,90 @@
 
   .heroCta {
     animation: heroFade 1.1s ease 0.55s both;
+  }
+
+  /* Home-style opacity reveals as sections enter the viewport. */
+  .aboutReveal {
+    opacity: 0;
+    transition: opacity 1.1s ease;
+  }
+
+  .aboutReveal.is-visible {
+    opacity: 1;
+  }
+
+  .introBody.aboutReveal {
+    transition-delay: 0.18s;
+  }
+
+  /* What sets us apart — section corner arc uses the hero wipe. */
+  .apartArc {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .apartPanel.is-inView .apartArc {
+    animation: heroArcReveal 1.8s cubic-bezier(0.45, 0, 0.2, 1) 0.2s both;
+  }
+
+  /* Process steps — connector fills, then the next dot and label switch. */
+  .processStep:not(:last-child)::after {
+    transition: transform 0.45s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  .processStepNumber {
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  .processStepLabel {
+    transition: color 0.4s ease;
+  }
+
+  .processStep.is-active .processStepNumber,
+  .processStep.is-active .processStepLabel {
+    transition-delay: 0.18s;
+  }
+
+  /* Case study cards — flex-grow only (avoids flex-shorthand layout thrash). */
+  .caseCard {
+    transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .caseCard::after {
+    transition: opacity 0.35s ease;
+  }
+
+  .caseCardPanel {
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  .caseCard.is-active .caseCardPanel {
+    transition:
+      grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+      opacity 0.35s ease 0.16s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutReveal {
+    opacity: 1;
+  }
+
+  .milestoneCoupler {
+    opacity: 1;
+  }
+
+  .apartPinTrack {
+    height: auto;
+  }
+
+  .apartPanel {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
   }
 }

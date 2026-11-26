@@ -29,6 +29,10 @@
                          to do here. Glass becomes a plain alpha blend.
      --keep-clearcoat    Keep KHR_materials_clearcoat. Off by default (extra
                          shader layer and an extra shader to compile).
+     --exterior          Keep only what can be seen from outside the part. Removes
+                         screws, contacts, o-rings, bores and every other internal
+                         surface, so the published GLB is not a usable blueprint.
+                         Use it for every public model. See exterior-cull.mjs.
      --double-sided      Keep double-sided materials. Off by default: the
                          connector is made of closed solids, so back faces are
                          never seen and culling them halves the fragment work.
@@ -53,6 +57,7 @@ import {
   flatten,
   join,
   weld,
+  compactPrimitive,
   simplify,
   prune,
   reorder,
@@ -66,6 +71,7 @@ import {
 } from "@gltf-transform/functions";
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer";
 import sharp from "sharp";
+import { cullToExterior } from "./exterior-cull.mjs";
 
 var parsed = parseArgs({
   allowPositionals: true,
@@ -77,6 +83,7 @@ var parsed = parseArgs({
     "keep-glass": { type: "boolean", default: false },
     "keep-clearcoat": { type: "boolean", default: false },
     "double-sided": { type: "boolean", default: false },
+    exterior: { type: "boolean", default: false },
   },
 });
 
@@ -135,12 +142,24 @@ function lightMaterials() {
   };
 }
 
+// Drop vertices no triangle uses any more (after the exterior cull).
+function compactAll() {
+  return function (doc) {
+    doc.getRoot().listMeshes().forEach(function (mesh) {
+      mesh.listPrimitives().forEach(function (primitive) {
+        compactPrimitive(primitive);
+      });
+    });
+  };
+}
+
 var steps = [
   dedup(),
   palette({ min: 5 }),
   flatten(),
   join(),
   weld(),
+  ...(opts.exterior ? [cullToExterior(), compactAll()] : []),
   simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: simplifyError }),
   resample(),
   prune(),

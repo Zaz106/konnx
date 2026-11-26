@@ -1,9 +1,9 @@
-.site-footer {
+.siteFooter {
   background: #5f5e5e;
   color: #ffffff;
 }
 
-.site-footer__top {
+.siteFooterTop {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
   gap: 3rem;
@@ -14,42 +14,42 @@
 }
 
 @media (max-width: 1600px) {
-  .site-footer__top {
+  .siteFooterTop {
     padding: 4rem 3rem;
   }
 }
 @media (max-width: 1024px) {
-  .site-footer__top {
+  .siteFooterTop {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
     padding: 3.5rem 2rem;
   }
 }
 @media (max-width: 768px) {
-  .site-footer__top {
+  .siteFooterTop {
     padding: 3rem 1.5rem;
   }
 }
 @media (max-width: 480px) {
-  .site-footer__top {
+  .siteFooterTop {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 2.5rem 1.25rem;
   }
 }
 
-.site-footer .brand {
+.siteFooter .brand {
   display: inline-flex;
   align-items: flex-start;
 }
 
 @media (max-width: 1024px) {
-  .site-footer .brand {
+  .siteFooter .brand {
     grid-column: 1 / -1;
   }
 }
 
-.site-footer .brand__logo {
+.siteFooter .footerLogo {
   height: 4rem;
   width: auto;
   margin-bottom: 1rem;
@@ -100,7 +100,7 @@
   }
 }
 
-.footerContact__item {
+.footerContactItem {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -114,16 +114,16 @@
 }
 
 @media (max-width: 1024px) {
-  .footerContact__item {
+  .footerContactItem {
     font-size: 0.875rem;
   }
 }
 
-.footerContact__item:hover {
+.footerContactItem:hover {
   color: #ff6a14;
 }
 
-.footerContact__icon {
+.footerContactIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -138,17 +138,17 @@
     color 0.3s ease-in-out;
 }
 
-.footerContact__item:hover .footerContact__icon {
+.footerContactItem:hover .footerContactIcon {
   border-color: #ff6a14;
   color: #ff6a14;
 }
 
-.footerContact__icon svg {
+.footerContactIcon svg {
   width: 45%;
   height: 45%;
 }
 
-.site-footer__bottom {
+.siteFooterBottom {
   border-top: 1px solid rgba(255, 255, 255, 0.3);
   padding: 1.5rem 5rem;
   text-align: center;
@@ -162,42 +162,42 @@
 }
 
 @media (max-width: 1600px) {
-  .site-footer__bottom {
+  .siteFooterBottom {
     padding: 1.5rem 3rem;
   }
 }
 @media (max-width: 1024px) {
-  .site-footer__bottom {
+  .siteFooterBottom {
     padding: 1.5rem 2rem;
   }
 }
 @media (max-width: 768px) {
-  .site-footer__bottom {
+  .siteFooterBottom {
     padding: 1.25rem 1.5rem;
   }
 }
 @media (max-width: 480px) {
-  .site-footer__bottom {
+  .siteFooterBottom {
     padding: 1.25rem 1.25rem;
   }
 }
 
-.site-footer__bottom p {
+.siteFooterBottom p {
   margin: 0 0 0.75rem;
   color: #ffffff;
 }
 
-.site-footer__bottom a {
+.siteFooterBottom a {
   color: #ffffff;
   transition: color 0.3s ease-in-out;
   text-decoration: underline;
   opacity: 1 !important;
 }
 
-.site-footer__bottom a:hover {
+.siteFooterBottom a:hover {
   color: #ff6a14;
 }
 
-.site-footer__credit {
+.siteFooterCredit {
   opacity: 1;
 }

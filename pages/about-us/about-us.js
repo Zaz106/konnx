@@ -1,13 +1,296 @@
-/* About Us — coupler outline draw (same motion as home innovations). */
+/* About Us
+   - Home-style IntersectionObserver reveals + arcs.
+   - Milestone cables scrub with scroll (show down / hide up).
+   - Sticky pin for the process card (desktop).
+   - Flex case-study accordion.
+   - Companies marquee. */
 
 (function () {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var canObserve = "IntersectionObserver" in window;
+  var pinQuery = window.matchMedia("(min-width: 1025px)");
 
+  initHomeStyleReveals();
+  initMilestoneCables();
   initCouplerOutlineDraw();
+  initApartArc();
+  initApartPin();
+  initCaseCards();
   initCompaniesMarquee();
 
+  /* ---- Home-style opacity reveals ---- */
+  function initHomeStyleReveals() {
+    var nodes = document.querySelectorAll(
+      [
+        ".introLead",
+        ".introBody",
+        ".casesHeading",
+        ".companiesHeading",
+      ].join(",")
+    );
+
+    if (!nodes.length) return;
+
+    if (reduceMotion.matches || !canObserve) {
+      Array.prototype.forEach.call(nodes, function (node) {
+        node.classList.add("is-visible");
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.18,
+        rootMargin: "0px 0px -8% 0px",
+      }
+    );
+
+    Array.prototype.forEach.call(nodes, function (node) {
+      node.classList.add("aboutReveal");
+      observer.observe(node);
+    });
+  }
+
+  /* ---- Milestones: scroll-scrubbed cables (show on the way down, hide up) ---- */
+  function initMilestoneCables() {
+    var root = document.querySelector("[data-milestones]");
+    if (!root) return;
+
+    var svg = root.querySelector(".milestoneCables");
+    var items = Array.prototype.slice.call(root.querySelectorAll(".milestone"));
+    var endCoupler = root.querySelector(".milestoneCouplerEnd");
+    if (!svg || !items.length) return;
+
+    var SVG_NS = "http://www.w3.org/2000/svg";
+    var joins = [];
+    var active = false;
+    var ticking = false;
+
+    items.forEach(function (item, index) {
+      var next = items[index + 1];
+      var from = item.querySelector(".milestoneCouplerOut");
+      var to = next ? next.querySelector(".milestoneCouplerIn") : endCoupler;
+      if (!from || !to) return;
+
+      var path = document.createElementNS(SVG_NS, "path");
+      svg.appendChild(path);
+
+      joins.push({
+        from: from,
+        to: to,
+        row: item,
+        nextRow: next || null,
+        path: path,
+        length: 0,
+        top: 0,
+        bottom: 0,
+      });
+
+      from.style.opacity = "0";
+      to.style.opacity = "0";
+    });
+
+    if (!joins.length) return;
+
+    function round(value) {
+      return Math.round(value * 10) / 10;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function point(x, y) {
+      return round(x) + " " + round(y);
+    }
+
+    function sweepPath(ax, ay, bx, by, bandTop, bandBottom) {
+      var dir = bx > ax ? 1 : -1;
+      var span = Math.abs(bx - ax);
+      var band = Math.max(0, bandBottom - bandTop);
+      var low = Math.max(ay + 14, bandBottom);
+      var peak = Math.min(by - 14, bandTop + band * 0.12);
+      var rest = peak + (low - peak) * 0.34;
+      var dip = peak + (low - peak) * 0.7;
+
+      function x(ratio) {
+        return ax + dir * span * ratio;
+      }
+
+      return [
+        "M" + point(ax, ay),
+        "C" + point(ax, ay + (low - ay) * 0.8),
+        point(x(0.04), low),
+        point(x(0.12), low),
+        "C" + point(x(0.22), low),
+        point(x(0.3), rest),
+        point(x(0.42), rest),
+        "C" + point(x(0.52), rest),
+        point(x(0.56), dip),
+        point(x(0.66), dip),
+        "C" + point(x(0.76), dip),
+        point(x(0.8), peak),
+        point(x(0.9), peak),
+        "C" + point(x(0.97), peak),
+        point(bx, by - (by - peak) * 0.8),
+        point(bx, by),
+      ].join(" ");
+    }
+
+    function dropPath(x, ay, by) {
+      var length = by - ay;
+      var mid = ay + length * 0.5;
+      var sway = Math.min(10, Math.max(4, length * 0.035));
+
+      return [
+        "M" + point(x, ay),
+        "C" + point(x + sway, ay + length * 0.22),
+        point(x + sway, ay + length * 0.38),
+        point(x, mid),
+        "C" + point(x - sway, ay + length * 0.62),
+        point(x - sway, ay + length * 0.78),
+        point(x, by),
+      ].join(" ");
+    }
+
+    function measure() {
+      var box = svg.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+
+      svg.setAttribute(
+        "viewBox",
+        "0 0 " + round(box.width) + " " + round(box.height)
+      );
+
+      joins.forEach(function (join) {
+        var from = join.from.getBoundingClientRect();
+        var to = join.to.getBoundingClientRect();
+        var ax = from.left + from.width / 2 - box.left;
+        var ay = from.bottom - 2 - box.top;
+        var bx = to.left + to.width / 2 - box.left;
+        var by = to.top + 2 - box.top;
+        var d;
+
+        if (by - ay < 8 && Math.abs(bx - ax) < 8) {
+          join.path.setAttribute("d", "");
+          join.length = 0;
+          return;
+        }
+
+        if (Math.abs(bx - ax) < from.width * 2) {
+          d = dropPath((ax + bx) / 2, ay, by);
+          join.top = ay;
+          join.bottom = by;
+        } else {
+          var gap = 16;
+          var bandTop = join.row.getBoundingClientRect().bottom - box.top + gap;
+          var bandBottom =
+            (join.nextRow
+              ? join.nextRow.getBoundingClientRect().top
+              : box.bottom) -
+            box.top -
+            gap;
+          d = sweepPath(ax, ay, bx, by, bandTop, bandBottom);
+          join.top = Math.min(ay, bandTop);
+          join.bottom = Math.max(by, bandBottom);
+        }
+
+        join.path.setAttribute("d", d);
+        join.length = join.path.getTotalLength();
+        join.path.style.strokeDasharray = join.length + " " + join.length;
+      });
+
+      draw();
+    }
+
+    function draw() {
+      if (reduceMotion.matches) {
+        joins.forEach(function (join) {
+          if (!join.length) return;
+          join.path.style.strokeDashoffset = "0";
+          join.path.style.opacity = "1";
+          join.from.style.opacity = "1";
+          join.to.style.opacity = "1";
+        });
+        return;
+      }
+
+      var box = svg.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var start = vh * 0.82;
+      var travel = vh * 0.45;
+
+      joins.forEach(function (join) {
+        if (!join.length) return;
+
+        var progress = clamp(
+          (start - (box.top + join.top)) / (join.bottom - join.top + travel),
+          0,
+          1
+        );
+
+        join.path.style.strokeDashoffset = String(
+          round(join.length * (1 - progress))
+        );
+        join.path.style.opacity = String(
+          progress <= 0 ? 0 : Math.min(1, 0.15 + progress * 1.2)
+        );
+
+        join.from.style.opacity = String(clamp(progress / 0.2, 0, 1));
+        join.to.style.opacity = String(clamp((progress - 0.7) / 0.3, 0, 1));
+      });
+    }
+
+    function onScroll() {
+      if (!active || ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        draw();
+      });
+    }
+
+    measure();
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(measure, 120);
+    });
+
+    if (reduceMotion.matches || !canObserve) {
+      draw();
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          active = entry.isIntersecting;
+          if (active) {
+            window.addEventListener("scroll", onScroll, { passive: true });
+            draw();
+          } else {
+            window.removeEventListener("scroll", onScroll);
+          }
+        });
+      },
+      { rootMargin: "20% 0px 20% 0px" }
+    );
+
+    observer.observe(root);
+  }
+
+  /* ---- What sets us apart: coupler bullet icons ---- */
   function initCouplerOutlineDraw() {
-    var hosts = document.querySelectorAll(".ethosCardIcon[data-coupler-src]");
+    var hosts = document.querySelectorAll(".apartPointIcon[data-coupler-src]");
     if (!hosts.length) return;
 
     var src = hosts[0].getAttribute("data-coupler-src");
@@ -55,8 +338,8 @@
 
           function drawCoupler() {
             prepared.forEach(function (item, pathIndex) {
-              var duration = Math.min(1600, Math.max(700, item.length * 2.2));
-              var delay = Math.min(900, pathIndex * 7);
+              var duration = Math.min(1400, Math.max(600, item.length * 2));
+              var delay = Math.min(700, pathIndex * 6);
 
               item.el.style.transition =
                 "stroke-dashoffset " +
@@ -80,7 +363,7 @@
             return;
           }
 
-          if (!("IntersectionObserver" in window)) {
+          if (!canObserve) {
             drawCoupler();
             return;
           }
@@ -108,13 +391,167 @@
         Array.prototype.forEach.call(hosts, function (host) {
           var img = document.createElement("img");
           img.src = src;
-          img.alt = host.getAttribute("aria-label") || "Coupler outline";
+          img.alt = "";
           host.appendChild(img);
           host.classList.add("is-ready");
         });
       });
   }
 
+  /* ---- What sets us apart: corner arc wipe ---- */
+  function initApartArc() {
+    var panel = document.querySelector(".apartPanel");
+    if (!panel) return;
+
+    if (reduceMotion.matches || !canObserve) {
+      panel.classList.add("is-inView");
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          panel.classList.add("is-inView");
+          obs.unobserve(panel);
+        });
+      },
+      {
+        threshold: 0.2,
+        rootMargin: "0px 0px -8% 0px",
+      }
+    );
+
+    observer.observe(panel);
+  }
+
+  /* ---- What sets us apart: sticky pin + paced steps (desktop) ----
+     Tall track + sticky panel. Scroll progress through the track lights
+     steps 1→5. Header hides while the panel is locked. */
+  function initApartPin() {
+    var track = document.querySelector("[data-apart-pin]");
+    var panel = track && track.querySelector(".apartPanel");
+    var list = document.querySelector("[data-process-steps]");
+    if (!track || !panel || !list) return;
+
+    var steps = Array.prototype.slice.call(list.querySelectorAll(".processStep"));
+    if (!steps.length) return;
+
+    var current = 0;
+    var pinned = false;
+    var ticking = false;
+
+    function apply(count) {
+      if (count === current) return;
+      current = count;
+      steps.forEach(function (step, index) {
+        step.classList.toggle("is-active", index < current);
+        step.classList.toggle("is-done", index < current - 1);
+      });
+    }
+
+    function setPinned(next) {
+      if (next === pinned) return;
+      pinned = next;
+      document.body.classList.toggle("is-apartPinned", pinned);
+      panel.classList.toggle("is-pinned", pinned);
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function update() {
+      ticking = false;
+
+      if (reduceMotion.matches || !pinQuery.matches) {
+        setPinned(false);
+        apply(steps.length);
+        return;
+      }
+
+      var rect = track.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var scrollable = Math.max(1, track.offsetHeight - vh);
+      var scrolled = clamp(-rect.top, 0, scrollable);
+      var progress = scrolled / scrollable;
+
+      var isLocked = rect.top <= 0 && rect.bottom > vh + 1;
+      setPinned(isLocked);
+
+      var count;
+      if (progress <= 0.02) {
+        count = isLocked ? 1 : 0;
+      } else if (progress >= 0.98) {
+        count = steps.length;
+      } else {
+        count = Math.min(
+          steps.length,
+          Math.max(1, Math.ceil(progress * steps.length))
+        );
+      }
+
+      apply(count);
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    function onModeChange() {
+      update();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    if (pinQuery.addEventListener) {
+      pinQuery.addEventListener("change", onModeChange);
+    } else if (pinQuery.addListener) {
+      pinQuery.addListener(onModeChange);
+    }
+
+    update();
+  }
+
+  /* ---- Case studies: simple flex accordion ---- */
+  function initCaseCards() {
+    var root = document.querySelector("[data-case-cards]");
+    if (!root) return;
+
+    var cards = Array.prototype.slice.call(root.querySelectorAll(".caseCard"));
+    if (cards.length < 2) return;
+
+    // Warm image decode so the first hover is not fighting decode/paint.
+    cards.forEach(function (card) {
+      var img = card.querySelector(".caseCardImage");
+      if (!img || typeof img.decode !== "function") return;
+      img.decode().catch(function () {});
+    });
+
+    function activate(card) {
+      if (card.classList.contains("is-active")) return;
+      cards.forEach(function (other) {
+        other.classList.toggle("is-active", other === card);
+      });
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener("pointerenter", function () {
+        activate(card);
+      });
+      card.addEventListener("focus", function () {
+        activate(card);
+      });
+      card.addEventListener("click", function () {
+        activate(card);
+      });
+    });
+  }
+
+  /* ---- Companies marquee ---- */
   function initCompaniesMarquee() {
     var root = document.querySelector(".companiesMarquees");
     var source = root && root.querySelector(".companiesSource");

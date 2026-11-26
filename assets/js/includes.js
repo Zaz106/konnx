@@ -57,7 +57,7 @@
   var isLocalHost =
     location.hostname === "localhost" ||
     location.hostname === "127.0.0.1";
-  var CACHE_BUST = isLocalHost ? "v=" + Date.now() : "v=7";
+  var CACHE_BUST = isLocalHost ? "v=" + Date.now() : "v=8";
 
   function withCacheBust(url) {
     return url + (url.indexOf("?") === -1 ? "?" : "&") + CACHE_BUST;

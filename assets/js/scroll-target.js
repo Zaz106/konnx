@@ -1,5 +1,5 @@
 /* Hash / anchor scrolling — centres target sections in the viewport.
-   Used by footer links, map CTA, contact quote links, and terms links. */
+   Used by footer links, map CTA, and contact quote links. */
 
 (function () {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -7,7 +7,6 @@
   var TARGETS = {
     contactForm: resolveContactForm,
     contactFormSection: resolveContactForm,
-    termsSection: resolveTermsSection,
   };
 
   function resolveContactForm() {
@@ -15,13 +14,6 @@
       document.querySelector(".contactFormCard") ||
       document.getElementById("contactForm") ||
       document.getElementById("contactFormSection")
-    );
-  }
-
-  function resolveTermsSection() {
-    return (
-      document.getElementById("termsSection") ||
-      document.querySelector(".termsSection")
     );
   }
 

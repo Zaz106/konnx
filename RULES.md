@@ -63,7 +63,7 @@ assets/models/<code>/           # Optimised .glb files only
 - Product route folders are `<code>-range` (`118bka-range`, `ex124bssrf-range`).
 - Keep the human-readable file name in the `download="..."` attribute of CAD links; the file on disk stays kebab-case.
 - Do not add files that no page references. Delete unused assets instead of parking them (dimension drawings are the one deliberate exception).
-- 3D models: follow `docs/3d-models.md` (performance budgets are mandatory).
+- 3D models: follow `docs/3d-models.md` (performance budgets are mandatory). Published GLBs must be exterior-only (`optimize-model.mjs --exterior`); the client's full CAD export never goes into the project folder.
 
 - One concern per file. Page CSS does not style the header. Header CSS does not style page sections.
 - Shared UI lives in `components/`. Page-specific layout lives in the page CSS file.

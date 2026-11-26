@@ -68,10 +68,18 @@ Runtime rules, all enforced in code, none optional:
 ```
 cd tools/model-prep
 npm install
-node optimize-model.mjs <cad-export.glb> ../../assets/models/<code>/<model>.glb
+node optimize-model.mjs <cad-export.glb> ../../assets/models/<code>/<model>.glb --exterior --error 0.0015
 ```
 
-The script: dedup, palette, flatten, join, weld, simplify (`--error`, default 0.0005), resample, prune, sparse, centre the footprint on the origin with the floor at y = 0, light materials, WebP textures (`--texture-size`, default 512), meshopt reorder, quantise normals only, meshopt compression. Options: `--error`, `--texture-size`, `--max-mb`, `--no-center`, `--keep-glass`, `--keep-clearcoat`, `--double-sided`.
+**Never publish a full CAD model.** Everything under `assets/` is served to every visitor, so a GLB there can be downloaded and is a usable blueprint of the product. Rules:
+
+- Always pass `--exterior`. It keeps only what is visible from outside (no screws, contacts, o-rings, bores or other internals) and then simplifies.
+- Keep the client's original CAD export **outside** the repository (for example `C:\Business Projects\konnx-private\`). Never put it in `assets/`, `tools/` or any folder that gets uploaded.
+- Better still, ask the client for a representative export (outside shape only) and run that through the script.
+- STEP (`.stp`) files are exact geometry. Only publish them if the client has agreed to release them.
+- After the AR model is built (`make-ar-model.mjs`), it is built from the already-simplified web GLB, so it carries no extra detail.
+
+The script: dedup, palette, flatten, join, weld, exterior cull (with `--exterior`), simplify (`--error`, default 0.0005), resample, prune, sparse, centre the footprint on the origin with the floor at y = 0, light materials, WebP textures (`--texture-size`, default 512), meshopt reorder, quantise normals only, meshopt compression. Options: `--exterior`, `--error`, `--texture-size`, `--max-mb`, `--no-center`, `--keep-glass`, `--keep-clearcoat`, `--double-sided`.
 
 It prints the budget table. Fix any warning before using the file: raise `--error` for triangles, merge meshes that share a material for draw calls, share materials, lower `--texture-size`.
 
