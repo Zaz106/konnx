@@ -8,6 +8,15 @@
   color: #ff6a14;
 }
 
+/* Two-tone wordmark in running headings (Figma: Kon grey, Nx navy). */
+.brandKon {
+  color: #7d787b;
+}
+
+.brandNx {
+  color: #263978;
+}
+
 /* ---- Layout shells ---- */
 .section {
   width: 100%;
@@ -54,6 +63,11 @@
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
+}
+
+/* The cable overlay (.rndCables) is positioned against main. */
+#main {
+  position: relative;
 }
 
 /* ---- Shared pill button chrome: components/ui/cta/cta.css ---- */
@@ -393,570 +407,1336 @@
   }
 }
 
-/* ---- 3. Product innovations timeline ---- */
-.innovationsSection {
+/* ---- 3 + 6. Feature rows (Dedicated / Professor) ----
+   Same grid and gap as the About Us milestone rows: copy beside media,
+   stacking at 1024. */
+.featureSection {
+  background: #ffffff;
+}
+
+.featureRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  column-gap: 5rem;
+  align-items: center;
+}
+
+@media (max-width: 1600px) {
+  .featureRow {
+    column-gap: 4rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .featureRow {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 3rem;
+    text-align: center;
+  }
+
+  /* Dedicated: heading, then the diagram, then the copy. */
+  .dedicatedSection .featureCopy {
+    display: contents;
+  }
+
+  .dedicatedSection .featureCopy .introLead {
+    order: 1;
+  }
+
+  .dedicatedSection .featureMedia {
+    order: 2;
+  }
+
+  .dedicatedSection .featureBody {
+    order: 3;
+  }
+
+  .rowActions {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .featureRow {
+    row-gap: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .featureRow {
+    row-gap: 2rem;
+  }
+}
+
+.featureCopy {
+  min-width: 0;
+}
+
+.featureMedia {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Heading + body use the intro band scale (.introLead / .introBody),
+   left-aligned beside the media. */
+.featureCopy .introBody + .introBody {
+  margin-top: 1rem;
+}
+
+/* Professor: three credentials taken from the copy above. */
+.professorFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  list-style: none;
+}
+
+.professorFact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.professorFactValue {
+  color: #263978;
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.professorFactLabel {
+  color: rgba(0, 0, 0, 0.6);
+  font-family: "Calibri", "Carlito", "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 480px) {
+  .professorFacts {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+}
+
+/* Spacing + width ladder copied from About Us .apartCardActions / .apartCta. */
+.rowActions {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 1600px) {
+  .rowActions {
+    margin-top: 2.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .rowActions {
+    margin-top: 2rem;
+  }
+}
+
+/* Layout only — pill chrome is in cta.css */
+.rndCta {
+  min-width: min(100%, 24rem);
+}
+
+@media (max-width: 1600px) {
+  .rndCta {
+    min-width: min(100%, 22rem);
+  }
+}
+
+@media (max-width: 1024px) {
+  .rndCta {
+    min-width: min(100%, 20rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .rndCta {
+    min-width: min(100%, 18.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .rndCta {
+    min-width: min(100%, 17rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .rndCta {
+    min-width: min(100%, 16rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .rndCta {
+    min-width: min(100%, 15rem);
+  }
+}
+
+/* Dedicated: tight to the intro above (the intro band carries the space). */
+.dedicatedSection {
+  padding-top: 0;
+  padding-bottom: 10rem;
+}
+
+@media (max-width: 1600px) {
+  .dedicatedSection {
+    padding-bottom: 9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dedicatedSection {
+    padding-bottom: 6.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dedicatedSection {
+    padding-bottom: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dedicatedSection {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Revenue ring: navy band fills the top 35% of the outer disc (Figma
+   gradient stop 185.94 / 530); the white inner disc carries the figure.
+   rnd.js fills the band and counts the figure up when it scrolls in. */
+.revenueStat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26rem;
+  height: 26rem;
+  overflow: hidden;
+  border: 3px solid rgba(0, 0, 0, 0.8);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+@media (max-width: 1600px) {
+  .revenueStat {
+    width: 23rem;
+    height: 23rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .revenueStat {
+    width: 21rem;
+    height: 21rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .revenueStat {
+    width: 19rem;
+    height: 19rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .revenueStat {
+    width: 16.5rem;
+    height: 16.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .revenueStat {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+.revenueStat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 35.08%;
   background: #263978;
-  padding: 7rem 2rem 7.5rem;
+  transform-origin: top center;
+}
+
+.revenueStatInner {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 79%;
+  height: 79%;
+  padding: 0 3rem;
+  border: 3px solid rgba(0, 0, 0, 0.8);
+  border-radius: 50%;
+  background: #ffffff;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .revenueStatInner {
+    padding: 0 2rem;
+  }
+}
+
+.revenueStatValue,
+.revenueStatLabel {
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Value uses the .introLead size so the ring reads as part of the page scale. */
+.revenueStatValue {
+  font-size: 4.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #000000;
+}
+
+@media (max-width: 1600px) {
+  .revenueStatValue {
+    font-size: 3.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .revenueStatValue {
+    font-size: 3.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .revenueStatValue {
+    font-size: 2.625rem;
+  }
+}
+
+.revenueStatLabel {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #7b7879;
+}
+
+@media (max-width: 1600px) {
+  .revenueStatLabel {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .revenueStatLabel {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .revenueStatLabel {
+    font-size: 1.0625rem;
+  }
+}
+
+/* ---- 4. In-house testing ----
+   Centred heading + body share the intro band's 1000px measure and scale.
+   Four-column bento, two columns at 1024, one at 480. The bottom padding is
+   the cable gap: the incoming coupler stands on the navy band below. */
+.testingSection {
+  position: relative;
+  background: #ffffff;
+  padding-top: 0;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.testingSection .container {
+  position: relative;
+  padding-bottom: 10rem;
+}
+
+@media (max-width: 1600px) {
+  .testingSection .container {
+    padding-bottom: 9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .testingSection .container {
+    padding-bottom: 6.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .testingSection .container {
+    padding-bottom: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .testingSection .container {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Figma board width (1262px): narrower than the container so the tiles
+   keep their proportions. */
+.testingBoard {
+  position: relative;
+  max-width: 78.875rem;
+  margin: 4rem auto 0;
+  text-align: left;
+}
+
+@media (max-width: 1600px) {
+  .testingBoard {
+    margin-top: 3.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .testingBoard {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .testingBoard {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .testingBoard {
+    margin-top: 2rem;
+  }
+}
+
+.testingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 17rem;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1600px) {
+  .testingGrid {
+    grid-auto-rows: 15.5rem;
+    gap: 1.25rem;
+  }
+}
+
+/* Stack point: two columns, wide photos span the row. */
+@media (max-width: 1024px) {
+  .testingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(15rem, auto);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .testingGrid {
+    grid-auto-rows: minmax(13rem, auto);
+  }
+}
+
+@media (max-width: 480px) {
+  .testingGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 0.875rem;
+  }
+}
+
+.testingTile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .testingTile {
+    border-radius: 0.5rem;
+  }
+}
+
+.testingTileWide {
+  grid-column: span 2;
+}
+
+@media (max-width: 480px) {
+  .testingTileWide {
+    grid-column: auto;
+  }
+}
+
+/* Figma lays a 10% black wash over every photo tile. */
+.testingTile:not(.testingCard)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* Photos fill the tile without setting its height (rows come from the grid). */
+.testingImage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 480px) {
+  .testingImage {
+    position: static;
+    height: auto;
+    aspect-ratio: 7 / 5;
+  }
+}
+
+.testingImageTop {
+  object-position: center 20%;
+}
+
+.testingCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: #263978;
+  color: #ffffff;
+}
+
+@media (max-width: 1600px) {
+  .testingCard {
+    padding: 1.5rem 1.375rem 1.375rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .testingCard {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+.testingCardTitle {
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+@media (max-width: 1600px) {
+  .testingCardTitle {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .testingCardTitle {
+    font-size: 1.25rem;
+  }
+}
+
+.testingCardText {
+  font-family: "Calibri", "Carlito", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+@media (max-width: 1600px) {
+  .testingCardText {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .testingCardText {
+    font-size: 0.925rem;
+  }
+}
+
+/* ---- Cables ----
+   Coupler artwork + sizes copied from About Us .milestoneCoupler. Flange
+   always sits flush against an edge; rnd.js draws the cable between each
+   Out/In pair and fades the couplers in with it. */
+.cableCoupler {
+  position: absolute;
+  z-index: 2;
+  width: auto;
+  max-width: none;
+  height: 4.5rem;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1600px) {
+  .cableCoupler {
+    height: 4.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cableCoupler {
+    height: 3.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cableCoupler {
+    height: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cableCoupler {
+    height: 3.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .cableCoupler {
+    height: 3rem;
+  }
+}
+
+/* Hangs from an edge — flipped so the flange is on top. */
+.cableCouplerOut {
+  transform: translateX(-50%) rotate(180deg);
+}
+
+/* Stands on an edge. */
+.cableCouplerIn {
+  transform: translateX(-50%);
+}
+
+/* Desktop: under "Future Advancements" (column 2 of 4). Stacked: under the
+   lab photo, which is the full-width last row. */
+.testingCouplerOut {
+  top: 100%;
+  left: 37.5%;
+}
+
+@media (max-width: 1024px) {
+  .testingCouplerOut {
+    left: 25%;
+  }
+}
+
+.testingCouplerIn {
+  bottom: 0;
+  left: 60%;
+}
+
+@media (max-width: 1024px) {
+  .testingCouplerIn {
+    left: 75%;
+  }
+}
+
+.professorCouplerOut {
+  top: 0;
+  left: 30%;
+}
+
+@media (max-width: 1024px) {
+  .professorCouplerOut {
+    left: 25%;
+  }
+}
+
+.professorCouplerIn {
+  bottom: 100%;
+  left: 50%;
+}
+
+.rndCables {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rndCables path {
+  fill: none;
+  stroke: #263978;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .rndCables path {
+    stroke-width: 2.75;
+  }
+}
+
+/* ---- 5. Product innovations ----
+   Desktop: the band fills the viewport, and rnd.js eases it into place as
+   it arrives (one soft snap; the next scroll carries on). Cards snap to the
+   centre of the screen; the first and last stop at the container edges. */
+.innovationsSection {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 0;
+  padding: 4.5rem 0;
+  background: #263978;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+/* Fill the screen only on a landscape desktop; tall screens (iPad portrait)
+   size to their content. */
+@media (min-width: 1025px) and (orientation: landscape) {
+  .innovationsSection {
+    min-height: 100vh;
+  }
 }
 
 @media (max-width: 1600px) {
   .innovationsSection {
-    padding: 6.25rem 2rem 6.75rem;
+    padding: 4rem 0;
   }
 }
 
 @media (max-width: 1024px) {
   .innovationsSection {
-    padding: 5.5rem 2.5rem 6rem;
+    min-height: 0;
+    padding: 4.5rem 0 4rem;
   }
 }
 
 @media (max-width: 768px) {
   .innovationsSection {
-    padding: 5rem 1.25rem 5.5rem;
+    padding: 4rem 0 3.5rem;
   }
 }
 
 @media (max-width: 480px) {
   .innovationsSection {
-    padding: 4.25rem 1.25rem 4.75rem;
+    padding: 3.5rem 0 3rem;
   }
 }
 
-@media (max-width: 420px) {
-  .innovationsSection {
-    padding: 4rem 1.25rem 4.5rem;
+/* Header steps aside while the band is in focus (same as About Us pin). */
+body.is-innovationsFocused .siteHeader:not(.is-navOpen) {
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition:
+    transform 0.18s ease-out,
+    background-color 0.35s ease-in-out,
+    border-color 0.35s ease-in-out,
+    box-shadow 0.35s ease-in-out;
+}
+
+/* Figma insets this band 148px at 1920 (1624px content), wider than the
+   1400px site container, so the cards get their full Figma size. */
+.innovationsSection .container {
+  box-sizing: border-box;
+  padding: 0 2rem;
+  max-width: calc(101.5rem + 4rem);
+}
+
+@media (max-width: 1024px) {
+  .innovationsSection .container {
+    padding: 0 2.5rem;
   }
 }
 
-@media (max-width: 380px) {
-  .innovationsSection {
-    padding: 3.75rem 1.25rem 4.25rem;
+@media (max-width: 768px) {
+  .innovationsSection .container {
+    padding: 0 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .innovationsSection .container {
+    padding: 0 1.25rem;
+  }
+}
+
+.innovationsHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 1600px) {
+  .innovationsHead {
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .innovationsHead {
+    margin-bottom: 2rem;
   }
 }
 
 .innovationsTitle {
   color: #ffffff;
-  text-align: center;
-  margin: 0 0 4.5rem;
+  margin: 0;
 }
 
-@media (max-width: 1600px) {
-  .innovationsTitle {
-    margin: 0 0 4rem;
-  }
+.innovationsArrows {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
 }
 
-@media (max-width: 1024px) {
-  .innovationsTitle {
-    margin: 0 0 3.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .innovationsTitle {
-    margin: 0 0 3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .innovationsTitle {
-    margin: 0 0 2.5rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .innovationsTitle {
-    margin: 0 0 2.25rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .innovationsTitle {
-    margin: 0 0 2rem;
-  }
-}
-
-.timeline {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0 3.25rem;
-}
-
-@media (max-width: 768px) {
-  .timeline {
-    padding: 0 2.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .timeline {
-    padding: 0 2.25rem;
-  }
-}
-
-.timelineArrow {
-  position: absolute;
-  top: 11.925rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+.innovationsArrow {
+  display: grid;
+  place-items: center;
+  width: 3.125rem;
+  height: 3.125rem;
   padding: 0;
-  border: none;
-  background: transparent;
-  color: #ffffff;
-  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
   cursor: pointer;
-}
-
-.timelinePrev {
-  left: 0;
-}
-
-.timelineNext {
-  right: 0;
-}
-
-@media (max-width: 1600px) {
-  .timelineArrow {
-    top: 11.425rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .timelineArrow {
-    top: 11.175rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .timelineArrow {
-    top: 10.925rem;
-    width: 2.25rem;
-    height: 2.25rem;
-  }
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
 }
 
 @media (max-width: 480px) {
-  .timelineArrow {
-    top: 10.325rem;
-    width: 2rem;
-    height: 2rem;
+  .innovationsArrow {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 }
 
-.timelineArrow svg {
-  display: block;
-  width: 1.75rem;
-  height: 1.75rem;
+.innovationsArrow svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
-@media (max-width: 768px) {
-  .timelineArrow svg {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-}
-
-.timelineArrow:hover,
-.timelineArrow:focus-visible {
-  color: #ff6a14;
-}
-
-.timelineArrow:focus-visible {
-  outline: 2px solid #ff6a14;
-  outline-offset: 3px;
-}
-
-.timelineArrow:disabled {
-  opacity: 0.3;
+.innovationsArrow:hover:not(:disabled),
+.innovationsArrow:focus-visible {
+  background: #ff6a14;
   color: #ffffff;
+}
+
+.innovationsArrow:disabled {
+  opacity: 0.35;
   cursor: default;
 }
 
-.timelineViewport {
-  width: 100%;
+/* Full-bleed scroller. Side padding = the container's left edge, so the
+   first and last cards line up with the heading and the arrows. */
+.innovationsViewport {
+  --edge: max(2rem, calc(50% - 50.75rem));
   overflow-x: auto;
-  overflow-y: hidden;
-  cursor: grab;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--edge);
+  padding: 0 var(--edge) 0.5rem;
   scrollbar-width: none;
-  -ms-overflow-style: none;
+  cursor: grab;
 }
 
-.timelineViewport::-webkit-scrollbar {
+@media (max-width: 1024px) {
+  .innovationsViewport {
+    --edge: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .innovationsViewport {
+    --edge: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .innovationsViewport {
+    --edge: 1.25rem;
+  }
+}
+
+.innovationsViewport::-webkit-scrollbar {
   display: none;
 }
 
-.timelineTrack {
-  position: relative;
+.innovationsViewport.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.innovationsTrack {
   display: flex;
-  align-items: stretch;
-  gap: 2.5rem;
+  gap: 6rem;
   width: max-content;
   margin: 0;
-  padding: 0 0 0.75rem;
+  padding: 0;
   list-style: none;
 }
 
 @media (max-width: 1600px) {
-  .timelineTrack {
-    gap: 2.15rem;
+  .innovationsTrack {
+    gap: 4.5rem;
   }
 }
 
 @media (max-width: 1024px) {
-  .timelineTrack {
-    gap: 1.75rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .timelineTrack {
-    gap: 1.35rem;
-  }
-}
-
-.timelineTrack::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 11.925rem;
-  height: 2px;
-  background: #ffffff;
-}
-
-@media (max-width: 1600px) {
-  .timelineTrack::before {
-    top: 11.425rem;
-  }
-
-  .timelineArrow {
-    top: 11.425rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .timelineTrack::before {
-    top: 11.175rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .timelineTrack::before {
-    top: 10.925rem;
+  .innovationsTrack {
+    gap: 1.5rem;
   }
 }
 
 @media (max-width: 480px) {
-  .timelineTrack::before {
-    top: 10.325rem;
+  .innovationsTrack {
+    gap: 1rem;
   }
 }
 
-.timelineItem {
-  position: relative;
-  z-index: 1;
+/* Desktop card height follows the screen so the tracker always fits under it;
+   width keeps the Figma proportions (950 x 620). */
+.innovationCard {
+  --cardHeight: min(38.75rem, max(26rem, calc(100vh - 25.5rem)));
+  display: grid;
+  grid-template-columns: calc(var(--cardHeight) * 0.8065) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: calc(var(--cardHeight) * 1.532);
+  height: var(--cardHeight);
+  overflow: hidden;
+  border-radius: 0 0 25px 25px;
+  background: #ffffff;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  color: #000000;
+  scroll-snap-align: center;
+  opacity: 0.55;
+  transform: scale(0.96);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.innovationCard.is-current {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1600px) {
+  .innovationCard {
+    --cardHeight: min(33rem, max(24rem, calc(100vh - 23.5rem)));
+  }
+}
+
+@media (max-width: 1024px) {
+  .innovationCard {
+    --cardHeight: 26rem;
+  }
+}
+
+/* Stack point: photo on top, copy underneath. */
+@media (max-width: 768px) {
+  .innovationCard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 15rem auto;
+    width: 24rem;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .innovationCard {
+    grid-template-rows: 11.5rem auto;
+    width: calc(100vw - 3.5rem);
+  }
+}
+
+.innovationImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0 0 0 25px;
+  filter: brightness(0.9);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .innovationImage {
+    border-radius: 0;
+  }
+}
+
+/* Entries without a photo: coupler outline on a soft navy tint. */
+.innovationArt {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #e3e7f3, #c5cde5);
+  filter: none;
+}
+
+.innovationArtCoupler {
+  height: 45%;
+  width: auto;
+  opacity: 0.85;
+}
+
+.innovationCopy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  flex: 0 0 16.5rem;
-  width: 16.5rem;
+  padding: calc(var(--cardHeight) * 0.129) 3.5rem 2.0625rem 2.75rem;
 }
 
 @media (max-width: 1600px) {
-  .timelineItem {
-    flex-basis: 15.25rem;
-    width: 15.25rem;
+  .innovationCopy {
+    padding-right: 3rem;
+    padding-left: 2.5rem;
   }
 }
 
 @media (max-width: 1024px) {
-  .timelineItem {
-    flex-basis: 14.25rem;
-    width: 14.25rem;
+  .innovationCopy {
+    padding-right: 2.25rem;
+    padding-left: 2rem;
   }
 }
 
 @media (max-width: 768px) {
-  .timelineItem {
-    flex-basis: 13.5rem;
-    width: 13.5rem;
+  .innovationCopy {
+    padding: 1.75rem 1.5rem 1.75rem;
   }
 }
 
 @media (max-width: 480px) {
-  .timelineItem {
-    flex-basis: 12.5rem;
-    width: 12.5rem;
+  .innovationCopy {
+    padding: 1.5rem 1.25rem;
   }
 }
 
-.timelineCard {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  height: 8.75rem;
-  padding: 1.15rem 1.1rem;
-  margin: 0 0 2.5rem;
-  background: #ffffff;
-  border-radius: 0.35rem;
-}
-
-@media (max-width: 1600px) {
-  .timelineCard {
-    height: 8.25rem;
-    padding: 1.05rem 1rem;
-    margin: 0 0 2.5rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .timelineCard {
-    height: 8rem;
-    padding: 1rem 0.9rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .timelineCard {
-    height: 7.75rem;
-    padding: 0.9rem 0.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .timelineCard {
-    height: 7.25rem;
-    padding: 0.8rem 0.7rem;
-  }
-}
-
-.timelineCardText {
-  font-family: "Calibri", "Carlito", "Segoe UI", sans-serif;
-  font-size: 1rem;
+.innovationYear {
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: calc(var(--cardHeight) * 0.155);
   font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-  color: #000000;
-  text-align: center;
+  line-height: 1.07;
+  letter-spacing: -0.05em;
   margin: 0;
 }
 
-@media (max-width: 1600px) {
-  .timelineCardText {
+@media (max-width: 768px) {
+  .innovationYear {
+    font-size: 3.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .innovationYear {
+    font-size: 2.75rem;
+  }
+}
+
+.innovationTitle {
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: calc(var(--cardHeight) * 0.0645);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -0.05em;
+  margin: auto 0 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .innovationTitle {
+    font-size: 1.625rem;
+    margin: 1.25rem 0 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .innovationTitle {
+    font-size: 1.375rem;
+  }
+}
+
+.innovationText {
+  font-family: "Calibri", "Carlito", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: rgba(30, 30, 30, 0.8);
+  margin: 0;
+  max-width: 22.3125rem;
+}
+
+@media (max-width: 1024px) {
+  .innovationText {
     font-size: 0.9375rem;
   }
 }
 
-@media (max-width: 1024px) {
-  .timelineCardText {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .timelineCardText {
-    font-size: 0.875rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .timelineCardText {
-    font-size: 0.8125rem;
-  }
-}
-
-.timelineMarker {
-  position: relative;
-  display: block;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 9999px;
-  background: #ff6a14;
-  box-shadow: 0 0 0 0.35rem #263978;
-}
-
-@media (max-width: 480px) {
-  .timelineMarker {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-}
-
-.timelineMarker::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 9999px;
-  background: #ffffff;
-  transform: translate(-50%, -50%);
-}
-
-@media (max-width: 480px) {
-  .timelineMarker::after {
-    width: 0.45rem;
-    height: 0.45rem;
-  }
-}
-
-.timelineYear {
-  font-family: "Archivo", "Arial Narrow", sans-serif;
-  font-size: 2.25rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin: 1.5rem 0 0;
-}
-
-@media (max-width: 1600px) {
-  .timelineYear {
-    font-size: 2.05rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .timelineYear {
-    font-size: 1.85rem;
-    margin: 1.35rem 0 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .timelineYear {
-    font-size: 1.7rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .timelineYear {
-    font-size: 1.5rem;
-    margin: 1.15rem 0 0;
-  }
-}
-
-@media (max-width: 380px) {
-  .timelineYear {
-    font-size: 1.35rem;
-  }
-}
-
-/* ---- 4. Safety & Compliance ---- */
-.complianceSection {
-  background: #ffffff;
-  padding: 8rem 2rem 9.5rem;
-}
-
-@media (max-width: 1600px) {
-  .complianceSection {
-    padding: 7rem 2rem 8.5rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .complianceSection {
-    padding: 6rem 2.5rem 7.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .complianceSection {
-    padding: 5.5rem 2rem 6.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .complianceSection {
-    padding: 5rem 1.25rem 6.25rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .complianceSection {
-    padding: 4.75rem 1.25rem 6rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .complianceSection {
-    padding: 4.5rem 1.25rem 5.5rem;
-  }
-}
-
-.complianceLayout {
+/* Year tracker. Every dot is the same size and sits centred in its column
+   with a gap either side; the rail between two dots fills as the track
+   travels from one card to the next, and a dot lights when its card lands.
+   rnd.js builds the items from the cards and sets each fill's scale. */
+.innovationsNav {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 6rem;
-  align-items: center;
-  max-width: 75rem;
-  margin: 0 auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.75rem, 1fr);
+  margin: 2.75rem 0 0;
+  padding: 0 0 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.innovationsNav::-webkit-scrollbar {
+  display: none;
 }
 
 @media (max-width: 1600px) {
-  .complianceLayout {
-    max-width: 68rem;
-    gap: 6rem;
+  .innovationsNav {
+    margin-top: 2.25rem;
   }
 }
 
-@media (max-width: 1024px) {
-  .complianceLayout {
-    grid-template-columns: 1fr;
-    max-width: 40rem;
-    gap: 2.5rem;
-    justify-items: center;
+@media (max-width: 768px) {
+  .innovationsNav {
+    grid-auto-columns: 7rem;
+    margin-top: 2rem;
+    padding-bottom: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 }
 
-.complianceImage {
-  display: block;
-  width: 100%;
-  max-width: 36rem;
-  height: auto;
-  aspect-ratio: 6 / 5;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 0.5rem;
-}
-
-@media (max-width: 1024px) {
-  .complianceImage {
-    max-width: 100%;
-  }
-}
-
-.complianceCopy {
-  min-width: 0;
-  text-align: center;
-}
-
-.complianceCopy .introBody {
-  margin: 0 0 2rem;
-}
-
-.complianceDownloads {
+.innovationsNavItem {
+  position: relative;
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
-@media (max-width: 480px) {
-  .complianceDownloads .pillBtnText {
-    white-space: normal;
+.innovationsNavButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.4s ease;
+}
+
+@media (max-width: 1600px) {
+  .innovationsNavButton {
+    font-size: 1.375rem;
   }
 }
 
-/* ---- Motion (hero only) ---- */
+@media (max-width: 1024px) {
+  .innovationsNavButton {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .innovationsNavButton {
+    font-size: 1.125rem;
+  }
+}
+
+.innovationsNavButton:hover,
+.innovationsNavButton:focus-visible {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.innovationsNavItem.is-reached .innovationsNavButton {
+  color: #ffffff;
+}
+
+.innovationsNavDot {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  transition:
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.innovationsNavItem.is-reached .innovationsNavDot {
+  background: #ffffff;
+}
+
+.innovationsNavItem.is-current .innovationsNavDot {
+  box-shadow: 0 0 0 0.375rem rgba(255, 255, 255, 0.18);
+}
+
+/* Rail from this dot to the next: starts and ends a gap clear of each dot.
+   Bottom offset = half the dot height, so it runs through the dot centres. */
+.innovationsNavRail {
+  position: absolute;
+  left: calc(50% + 1.25rem);
+  right: calc(-50% + 1.25rem);
+  bottom: 0.375rem;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+.innovationsNavFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.35), #ffffff);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ---- 6. Professor (feature row, see 3) ----
+   Top padding is the cable gap from the navy band; the incoming coupler
+   stands on the portrait. */
+.professorSection {
+  padding-top: 0;
+  padding-bottom: 8rem;
+}
+
+@media (max-width: 1600px) {
+  .professorSection {
+    padding-bottom: 7rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .professorSection {
+    padding-bottom: 6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .professorSection {
+    padding-bottom: 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .professorSection {
+    padding-bottom: 4.5rem;
+  }
+}
+
+.professorSection .container {
+  position: relative;
+  padding-top: 10rem;
+}
+
+@media (max-width: 1600px) {
+  .professorSection .container {
+    padding-top: 9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .professorSection .container {
+    padding-top: 6.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .professorSection .container {
+    padding-top: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .professorSection .container {
+    padding-top: 5.5rem;
+  }
+}
+
+/* Stacked: portrait first so the cable lands on it. */
+@media (max-width: 1024px) {
+  .professorMedia {
+    order: -1;
+  }
+}
+
+.professorImage {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 1024px) {
+  .professorImage {
+    max-width: 30rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .professorImage {
+    border-radius: 0.5rem;
+  }
+}
+
+/* ---- Motion ----
+   Hero wipe + fade (as every inner page), then About Us-style opacity
+   reveals as sections enter. rnd.js adds .rndReveal / .is-visible. */
 @media (prefers-reduced-motion: no-preference) {
   /* Arc SVG wipe: reveals right → left in local coords.
      Top-left is rotated 180°, so the same wipe reads as the
@@ -991,4 +1771,137 @@
   .heroCta {
     animation: heroFade 1.1s ease 0.55s both;
   }
+
+  .rndReveal {
+    opacity: 0;
+    transition: opacity 1.1s ease;
+  }
+
+  .rndReveal.is-visible {
+    opacity: 1;
+  }
+
+  .introBody.rndReveal,
+  .featureMedia.rndReveal,
+  .professorImage.rndReveal {
+    transition-delay: 0.18s;
+  }
+
+  /* Bento tiles arrive left to right. */
+  .testingTile.rndReveal:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+
+  .testingTile.rndReveal:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+
+  .testingTile.rndReveal:nth-child(4) {
+    transition-delay: 0.24s;
+  }
+
+  .testingTile.rndReveal:nth-child(5) {
+    transition-delay: 0.32s;
+  }
+
+  .testingTile.rndReveal:nth-child(6) {
+    transition-delay: 0.4s;
+  }
+
+  /* Revenue ring: the navy band drops in, then the figure counts up. */
+  .revenueStat::before {
+    transform: scaleY(0);
+    transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1) 0.35s;
+  }
+
+  .revenueStat.is-filled::before {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cableCoupler {
+    opacity: 1;
+  }
+
+  .innovationCard {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- R&D management team ---- */
+.teamSection {
+  background: #ffffff;
+  text-align: center;
+}
+
+.teamSection .container {
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 1600px) {
+  .teamSection .container {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .teamSection .container {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .teamSection .container {
+    padding-bottom: 3.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .teamSection .container {
+    padding-bottom: 3.25rem;
+  }
+}
+
+.teamList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 62rem;
+  margin: 4rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 768px) {
+  .teamList {
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .teamList {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 20rem;
+  }
+}
+
+.teamPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.teamName {
+  margin: 1.25rem 0 0;
+  color: #000000;
+  font-family: "Archivo", "Arial Narrow", sans-serif;
+  font-size: 1.75rem;
+  letter-spacing: -0.05em;
 }

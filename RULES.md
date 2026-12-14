@@ -34,8 +34,10 @@ assets/
   video/  downloads/  models/
 docs/
   3d-models.md                  # Mandatory reading before adding any 3D element.
+  figma-to-code.md              # Mandatory procedure for any Figma link. figma-setup.md / section-brief.md support it.
   product-template.html         # Authoring scaffold for a product page. Not a route.
 tools/model-prep/               # Offline GLB optimiser (npm). Never loaded by the site.
+tools/figma-check/              # Dev-only breakpoint ladder + Figma visual diff (npm). Never loaded by the site.
 ```
 
 ### Assets

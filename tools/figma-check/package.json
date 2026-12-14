@@ -1,0 +1,15 @@
+{
+  "name": "konnx-figma-check",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only Figma-to-code helpers (breakpoint ladder, visual diff). Never loaded by the site.",
+  "scripts": {
+    "ladder": "node ladder.mjs",
+    "compare": "node compare.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.48.0",
+    "pngjs": "^7.0.0"
+  }
+}

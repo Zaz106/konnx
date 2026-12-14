@@ -18,4 +18,5 @@ Critical constraints (full detail is in RULES.md):
 - The Sales & Enquiries section is **deleted**. Do not recreate `components/layout/sales-enquiries/`. Enquiries go to `pages/contact-us/index.html#contactForm`.
 - Copy shared sections code-for-code. The home intro band matches the HV/LV `introSection`.
 - Every HTML partial ends with a `</body>` sentinel for Live Server.
+- Any Figma link: follow `docs/figma-to-code.md`, and log hand fixes under Lessons in `CLAUDE.md`.
 - Do not commit unless asked. Honour `prefers-reduced-motion`.

@@ -26,6 +26,9 @@
         ".introBody",
         ".casesHeading",
         ".companiesHeading",
+        ".logoMark",
+        ".historyItem",
+        ".promisePoint",
       ].join(",")
     );
 
@@ -189,7 +192,7 @@
           join.top = ay;
           join.bottom = by;
         } else {
-          var gap = 16;
+          var gap = 40;
           var bandTop = join.row.getBoundingClientRect().bottom - box.top + gap;
           var bandBottom =
             (join.nextRow
